@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
+  metadataBase: new URL("https://morocco-rent.vercel.app"),
   title: "Maskan Student | Student Housing in Morocco",
   description:
     "Maskan Student helps students in Morocco find rooms, studios, and shared apartments near universities and campuses.",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: "Maskan Student | Student Housing in Morocco",
     description:
       "Find rooms, studios, and shared apartments near universities and campuses in Morocco.",
-    url: "http://localhost:3000",
+    url: "https://morocco-rent.vercel.app",
     siteName: "Maskan Student",
     images: [
       {
