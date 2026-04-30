@@ -9,6 +9,7 @@ const translations = {
   darija: {
     home: "الرئيسية",
     listings: "الغرف",
+    contact: "تواصل معنا",
     title: "ولي هوست",
     subtitle:
       "صيفط المعلومات ديالك ووثيقة وحدة باش نتحققو من الحساب ديالك كهوست.",
@@ -38,6 +39,7 @@ const translations = {
   ar: {
     home: "الرئيسية",
     listings: "الغرف",
+    contact: "تواصل معنا",
     title: "كن مضيفًا",
     subtitle:
       "أرسل معلوماتك ووثيقة واحدة حتى نتمكن من التحقق من حسابك كمضيف.",
@@ -67,6 +69,7 @@ const translations = {
   en: {
     home: "Home",
     listings: "Listings",
+    contact: "Contact",
     title: "Become a Host",
     subtitle:
       "Submit your basic information and one document so we can verify your host account.",
@@ -96,6 +99,7 @@ const translations = {
   fr: {
     home: "Accueil",
     listings: "Annonces",
+    contact: "Contact",
     title: "Devenir hôte",
     subtitle:
       "Envoyez vos informations et un document pour vérifier votre compte hôte.",
@@ -125,6 +129,7 @@ const translations = {
   es: {
     home: "Inicio",
     listings: "Anuncios",
+    contact: "Contacto",
     title: "Ser anfitrión",
     subtitle:
       "Envía tu información básica y un documento para verificar tu cuenta de anfitrión.",
@@ -359,6 +364,13 @@ export default function BecomeHostPage() {
               className="bg-white text-black px-5 py-2 rounded-xl hover:opacity-90 transition"
             >
               {t.listings}
+            </a>
+
+            <a
+              href="/contact"
+              className="border border-white px-5 py-2 rounded-xl hover:bg-white hover:text-black transition"
+            >
+              {t.contact}
             </a>
           </div>
         </div>
