@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { DEFAULT_LANG, Lang, getSavedLanguage, saveLanguage } from "@/lib/language";
+import Footer from "@/components/Footer";
 
 type Property = {
   id: number;
@@ -324,7 +325,7 @@ export default function Home() {
 
           <form
             onSubmit={handleSearch}
-            className="bg-white rounded-2xl shadow-2xl p-4 md:p-5 max-w-5xl transition duration-300 hover:shadow-[0_20px_60px_rgba(0,0,0,0.18)]"
+            className="bg-white rounded-2xl shadow-2xl p-4 md:p-5 max-w-5xl"
           >
             <div className="grid md:grid-cols-4 gap-4 items-center">
               <div className="border rounded-xl px-4 py-4 text-gray-700">
@@ -365,7 +366,7 @@ export default function Home() {
 
               <button
                 type="submit"
-                className="bg-slate-900 text-white rounded-xl px-6 py-4 text-center font-semibold transition duration-300 hover:scale-105 hover:opacity-90"
+                className="bg-slate-900 text-white rounded-xl px-6 py-4 text-center font-semibold"
               >
                 {t.search}
               </button>
@@ -389,7 +390,7 @@ export default function Home() {
               <a
                 key={property.id}
                 href={`/property/${property.id}`}
-                className="bg-white rounded-2xl shadow overflow-hidden block transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
+                className="bg-white rounded-2xl shadow overflow-hidden block"
               >
                 <img
                   src={
@@ -398,7 +399,7 @@ export default function Home() {
                       : FALLBACK_IMAGE
                   }
                   alt={property.title}
-                  className="w-full h-64 object-cover transition duration-500 hover:scale-110"
+                  className="w-full h-64 object-cover"
                 />
                 <div className="p-5">
                   <p className="text-sm text-slate-500 mb-1 text-start">
@@ -428,6 +429,8 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      <Footer />
     </main>
   );
 }
