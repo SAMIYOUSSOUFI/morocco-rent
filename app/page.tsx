@@ -25,6 +25,7 @@ const translations = {
     home: "الرئيسية",
     listings: "الغرف",
     host: "زيد إعلان",
+    contact: "تواصل معنا",
     admin: "دخول الأدمن",
     addListing: "زيد سكن",
     becomeHost: "ولي هوست",
@@ -49,6 +50,7 @@ const translations = {
     home: "الرئيسية",
     listings: "الغرف",
     host: "أضف إعلانًا",
+    contact: "تواصل معنا",
     admin: "دخول المشرف",
     addListing: "أضف سكنًا",
     becomeHost: "كن مضيفًا",
@@ -73,6 +75,7 @@ const translations = {
     home: "Home",
     listings: "Rooms",
     host: "Add Listing",
+    contact: "Contact",
     admin: "Admin Login",
     addListing: "Add Listing",
     becomeHost: "Become a Host",
@@ -97,6 +100,7 @@ const translations = {
     home: "Accueil",
     listings: "Chambres",
     host: "Ajouter une annonce",
+    contact: "Contact",
     admin: "Connexion admin",
     addListing: "Ajouter un logement",
     becomeHost: "Devenir hôte",
@@ -121,6 +125,7 @@ const translations = {
     home: "Inicio",
     listings: "Habitaciones",
     host: "Agregar anuncio",
+    contact: "Contacto",
     admin: "Login admin",
     addListing: "Agregar alojamiento",
     becomeHost: "Ser anfitrión",
@@ -240,6 +245,7 @@ export default function Home() {
               <a href="/">{t.home}</a>
               <a href="/listings">{t.listings}</a>
               <a href="/host">{t.host}</a>
+              <a href="/contact">{t.contact}</a>
             </div>
 
             <div className="flex flex-wrap gap-3 items-center">
@@ -333,7 +339,9 @@ export default function Home() {
               </div>
 
               <div className="border rounded-xl px-4 py-4 text-gray-700">
-                <p className="text-sm text-gray-500 mb-1 text-start">{t.university}</p>
+                <p className="text-sm text-gray-500 mb-1 text-start">
+                  {t.university}
+                </p>
                 <input
                   type="text"
                   value={university}
@@ -344,7 +352,9 @@ export default function Home() {
               </div>
 
               <div className="border rounded-xl px-4 py-4 text-gray-700">
-                <p className="text-sm text-gray-500 mb-1 text-start">{t.moveIn}</p>
+                <p className="text-sm text-gray-500 mb-1 text-start">
+                  {t.moveIn}
+                </p>
                 <input
                   type="date"
                   value={moveIn}
