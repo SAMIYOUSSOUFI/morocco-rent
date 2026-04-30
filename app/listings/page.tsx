@@ -30,6 +30,7 @@ const translations = {
   darija: {
     brand: "Maskan Student",
     home: "الرئيسية",
+    contact: "تواصل معنا",
     title: "السكنات المتوفرة",
     subtitle: "قلّب على السكن اللي ناسبك",
     loading: "كيتحمّلو الإعلانات...",
@@ -50,6 +51,7 @@ const translations = {
   ar: {
     brand: "Maskan Student",
     home: "الرئيسية",
+    contact: "تواصل معنا",
     title: "السكنات المتاحة",
     subtitle: "ابحث عن السكن المناسب لك",
     loading: "جارٍ تحميل الإعلانات...",
@@ -70,6 +72,7 @@ const translations = {
   en: {
     brand: "Maskan Student",
     home: "Home",
+    contact: "Contact",
     title: "Available Listings",
     subtitle: "Find the student stay that fits you",
     loading: "Loading listings...",
@@ -90,6 +93,7 @@ const translations = {
   fr: {
     brand: "Maskan Student",
     home: "Accueil",
+    contact: "Contact",
     title: "Logements disponibles",
     subtitle: "Trouvez le logement étudiant qui vous convient",
     loading: "Chargement des annonces...",
@@ -110,6 +114,7 @@ const translations = {
   es: {
     brand: "Maskan Student",
     home: "Inicio",
+    contact: "Contacto",
     title: "Alojamientos disponibles",
     subtitle: "Encuentra el alojamiento estudiantil ideal",
     loading: "Cargando anuncios...",
@@ -200,7 +205,8 @@ function ListingsPageContent() {
     } else {
       items.sort(
         (a, b) =>
-          new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()
+          new Date(b.created_at || 0).getTime() -
+          new Date(a.created_at || 0).getTime()
       );
     }
 
@@ -244,6 +250,13 @@ function ListingsPageContent() {
               className="border border-white px-5 py-2 rounded-xl hover:bg-white hover:text-black transition"
             >
               {t.home}
+            </a>
+
+            <a
+              href="/contact"
+              className="border border-white px-5 py-2 rounded-xl hover:bg-white hover:text-black transition"
+            >
+              {t.contact}
             </a>
           </div>
         </div>
