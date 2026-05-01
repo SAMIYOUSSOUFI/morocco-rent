@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { MOROCCO_STUDENT_CITIES } from "@/lib/cities";
 import { DEFAULT_LANG, Lang, getSavedLanguage, saveLanguage } from "@/lib/language";
+import Footer from "@/components/Footer";
 
 const translations = {
   darija: {
@@ -515,6 +516,8 @@ export default function BecomeHostPage() {
           </form>
         </div>
       </section>
+
+      <Footer />
     </main>
   );
 }
