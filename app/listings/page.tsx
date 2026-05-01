@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { DEFAULT_LANG, Lang, getSavedLanguage, saveLanguage } from "@/lib/language";
+import Footer from "@/components/Footer";
 
 type Property = {
   id: number;
@@ -386,6 +387,8 @@ function ListingsPageContent() {
           </div>
         )}
       </section>
+
+      <Footer />
     </main>
   );
 }
