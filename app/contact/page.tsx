@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { DEFAULT_LANG, Lang, getSavedLanguage, saveLanguage } from "@/lib/language";
+import Footer from "@/components/Footer";
 
 const translations = {
   darija: {
@@ -289,6 +290,8 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      <Footer />
     </main>
   );
 }
