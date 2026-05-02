@@ -228,8 +228,70 @@ export default function Home() {
 
   return (
     <main dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-white">
+      <style jsx global>{`
+        @keyframes fadeDown {
+          from {
+            opacity: 0;
+            transform: translateY(-18px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes fadeUp {
+          from {
+            opacity: 0;
+            transform: translateY(26px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes softZoom {
+          from {
+            transform: scale(1.05);
+          }
+          to {
+            transform: scale(1);
+          }
+        }
+
+        .animate-fade-down {
+          animation: fadeDown 0.8s ease forwards;
+        }
+
+        .animate-fade-up {
+          animation: fadeUp 0.9s ease forwards;
+        }
+
+        .animate-fade-up-delay-1 {
+          opacity: 0;
+          animation: fadeUp 0.9s ease forwards;
+          animation-delay: 0.18s;
+        }
+
+        .animate-fade-up-delay-2 {
+          opacity: 0;
+          animation: fadeUp 0.9s ease forwards;
+          animation-delay: 0.36s;
+        }
+
+        .animate-card {
+          opacity: 0;
+          animation: fadeUp 0.8s ease forwards;
+        }
+
+        .hero-bg-zoom {
+          animation: softZoom 1.6s ease forwards;
+        }
+      `}</style>
+
       <section
-        className="relative min-h-screen bg-cover bg-center"
+        className="relative min-h-screen bg-cover bg-center hero-bg-zoom"
         style={{
           backgroundImage:
             "url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=80')",
@@ -237,29 +299,39 @@ export default function Home() {
       >
         <div className="absolute inset-0 bg-black/50"></div>
 
-        <nav className="relative z-10">
+        <nav className="relative z-10 animate-fade-down">
           <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-white">
             <div className="flex items-center justify-between">
               <img
                 src="/logo.png"
                 alt="Maskan Student Logo"
-                className="h-16 w-auto"
+                className="h-16 w-auto transition duration-300 hover:scale-105"
               />
             </div>
 
             <div className="hidden md:flex items-center gap-8 text-lg">
-              <a href="/">{t.home}</a>
-              <a href="/listings">{t.listings}</a>
-              <a href="/host">{t.host}</a>
-              <a href="/about">{t.about}</a>
-              <a href="/contact">{t.contact}</a>
+              <a href="/" className="transition hover:text-white/70">
+                {t.home}
+              </a>
+              <a href="/listings" className="transition hover:text-white/70">
+                {t.listings}
+              </a>
+              <a href="/host" className="transition hover:text-white/70">
+                {t.host}
+              </a>
+              <a href="/about" className="transition hover:text-white/70">
+                {t.about}
+              </a>
+              <a href="/contact" className="transition hover:text-white/70">
+                {t.contact}
+              </a>
             </div>
 
             <div className="flex flex-wrap gap-3 items-center">
               <select
                 value={lang}
                 onChange={(e) => setLang(e.target.value as Lang)}
-                className="bg-white text-black px-4 py-2 rounded-xl outline-none"
+                className="bg-white text-black px-4 py-2 rounded-xl outline-none transition duration-300 hover:scale-105"
               >
                 <option value="darija">DAR</option>
                 <option value="ar">AR</option>
@@ -272,13 +344,13 @@ export default function Home() {
                 <>
                   <a
                     href="/login"
-                    className="border border-white text-white px-5 py-2 rounded-xl transition duration-300 hover:bg-white hover:text-black"
+                    className="border border-white text-white px-5 py-2 rounded-xl transition duration-300 hover:bg-white hover:text-black hover:-translate-y-1"
                   >
                     {t.login}
                   </a>
                   <a
                     href="/signup"
-                    className="bg-white text-black px-5 py-2 rounded-xl transition duration-300 hover:opacity-90"
+                    className="bg-white text-black px-5 py-2 rounded-xl transition duration-300 hover:opacity-90 hover:-translate-y-1"
                   >
                     {t.signup}
                   </a>
@@ -286,7 +358,7 @@ export default function Home() {
               ) : (
                 <button
                   onClick={handleLogout}
-                  className="border border-white text-white px-5 py-2 rounded-xl transition duration-300 hover:bg-white hover:text-black"
+                  className="border border-white text-white px-5 py-2 rounded-xl transition duration-300 hover:bg-white hover:text-black hover:-translate-y-1"
                 >
                   {t.logout}
                 </button>
@@ -295,7 +367,7 @@ export default function Home() {
               {showAdminButton && (
                 <a
                   href="/admin-login"
-                  className="border border-white text-white px-5 py-2 rounded-xl transition duration-300 hover:bg-white hover:text-black"
+                  className="border border-white text-white px-5 py-2 rounded-xl transition duration-300 hover:bg-white hover:text-black hover:-translate-y-1"
                 >
                   {t.admin}
                 </a>
@@ -303,14 +375,14 @@ export default function Home() {
 
               <a
                 href="/become-host"
-                className="border border-white text-white px-5 py-2 rounded-xl transition duration-300 hover:bg-white hover:text-black"
+                className="border border-white text-white px-5 py-2 rounded-xl transition duration-300 hover:bg-white hover:text-black hover:-translate-y-1"
               >
                 {t.becomeHost}
               </a>
 
               <a
                 href="/host"
-                className="bg-slate-900 text-white px-5 py-2 rounded-xl transition duration-300 hover:scale-105 hover:opacity-90"
+                className="bg-slate-900 text-white px-5 py-2 rounded-xl transition duration-300 hover:scale-105 hover:opacity-90 hover:-translate-y-1"
               >
                 {t.addListing}
               </a>
@@ -320,21 +392,21 @@ export default function Home() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-24 text-white">
           <div className="max-w-3xl">
-            <h2 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-start">
+            <h2 className="text-5xl md:text-7xl font-bold leading-tight mb-6 text-start animate-fade-up">
               {t.heroTitle}
             </h2>
 
-            <p className="text-xl md:text-2xl text-white/90 mb-10 text-start">
+            <p className="text-xl md:text-2xl text-white/90 mb-10 text-start animate-fade-up-delay-1">
               {t.heroText}
             </p>
           </div>
 
           <form
             onSubmit={handleSearch}
-            className="bg-white rounded-2xl shadow-2xl p-4 md:p-5 max-w-5xl"
+            className="bg-white rounded-2xl shadow-2xl p-4 md:p-5 max-w-5xl animate-fade-up-delay-2 transition duration-300 hover:shadow-[0_20px_70px_rgba(0,0,0,0.28)]"
           >
             <div className="grid md:grid-cols-4 gap-4 items-center">
-              <div className="border rounded-xl px-4 py-4 text-gray-700">
+              <div className="border rounded-xl px-4 py-4 text-gray-700 transition duration-300 hover:border-slate-900 hover:-translate-y-1">
                 <p className="text-sm text-gray-500 mb-1 text-start">{t.city}</p>
                 <input
                   type="text"
@@ -345,7 +417,7 @@ export default function Home() {
                 />
               </div>
 
-              <div className="border rounded-xl px-4 py-4 text-gray-700">
+              <div className="border rounded-xl px-4 py-4 text-gray-700 transition duration-300 hover:border-slate-900 hover:-translate-y-1">
                 <p className="text-sm text-gray-500 mb-1 text-start">
                   {t.university}
                 </p>
@@ -358,7 +430,7 @@ export default function Home() {
                 />
               </div>
 
-              <div className="border rounded-xl px-4 py-4 text-gray-700">
+              <div className="border rounded-xl px-4 py-4 text-gray-700 transition duration-300 hover:border-slate-900 hover:-translate-y-1">
                 <p className="text-sm text-gray-500 mb-1 text-start">
                   {t.moveIn}
                 </p>
@@ -372,7 +444,7 @@ export default function Home() {
 
               <button
                 type="submit"
-                className="bg-slate-900 text-white rounded-xl px-6 py-4 text-center font-semibold"
+                className="bg-slate-900 text-white rounded-xl px-6 py-4 text-center font-semibold transition duration-300 hover:scale-105 hover:opacity-90 hover:-translate-y-1"
               >
                 {t.search}
               </button>
@@ -382,31 +454,37 @@ export default function Home() {
       </section>
 
       <section className="max-w-7xl mx-auto px-6 py-14">
-        <h3 className="text-4xl font-bold mb-8 text-start">{t.popular}</h3>
+        <h3 className="text-4xl font-bold mb-8 text-start animate-fade-up">
+          {t.popular}
+        </h3>
 
         {loadingFeatured ? (
           <p className="text-lg text-start">{t.loadingFeatured}</p>
         ) : featuredListings.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow p-8">
+          <div className="bg-white rounded-2xl shadow p-8 animate-fade-up">
             <p className="text-lg text-start">{t.noFeatured}</p>
           </div>
         ) : (
           <div className="grid md:grid-cols-3 gap-6">
-            {featuredListings.map((property) => (
+            {featuredListings.map((property, index) => (
               <a
                 key={property.id}
                 href={`/property/${property.id}`}
-                className="bg-white rounded-2xl shadow overflow-hidden block"
+                className="bg-white rounded-2xl shadow overflow-hidden block transition duration-300 hover:-translate-y-3 hover:shadow-2xl animate-card"
+                style={{ animationDelay: `${index * 0.12}s` }}
               >
-                <img
-                  src={
-                    property.image && property.image.trim() !== ""
-                      ? property.image
-                      : FALLBACK_IMAGE
-                  }
-                  alt={property.title}
-                  className="w-full h-64 object-cover"
-                />
+                <div className="overflow-hidden">
+                  <img
+                    src={
+                      property.image && property.image.trim() !== ""
+                        ? property.image
+                        : FALLBACK_IMAGE
+                    }
+                    alt={property.title}
+                    className="w-full h-64 object-cover transition duration-500 hover:scale-110"
+                  />
+                </div>
+
                 <div className="p-5">
                   <p className="text-sm text-slate-500 mb-1 text-start">
                     {property.city}
