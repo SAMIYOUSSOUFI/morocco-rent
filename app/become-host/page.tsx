@@ -13,25 +13,18 @@ const translations = {
     contact: "تواصل معنا",
     title: "ولي هوست",
     subtitle:
-      "صيفط المعلومات ديالك ووثيقة وحدة باش نتحققو من الحساب ديالك كهوست.",
+      "صيفط المعلومات ديالك باش نراجعو الطلب ونفعّلو ليك حساب الهوست.",
     fullName: "الاسم الكامل",
     phone: "رقم الهاتف",
     city: "المدينة",
     chooseCity: "اختار المدينة",
-    documentType: "نوع الوثيقة",
-    nationalId: "البطاقة الوطنية",
-    passport: "الباسبور",
-    residenceCard: "كارت الإقامة",
     address: "العنوان",
     addressPlaceholder: "الشارع، الحومة، المدينة...",
-    uploadDocument: "طلع الوثيقة",
-    documentPreview: "معاينة الوثيقة",
     submit: "صيفط الطلب",
     submitting: "كيتصيفط...",
     cancel: "إلغاء",
     checking: "كيتأكد من الدخول...",
     fillAll: "عمر جميع الخانات المطلوبة.",
-    uploadRequired: "خاصك تطلع الوثيقة.",
     pending: "عندك طلب هوست باقي كيتراجع.",
     verified: "الحساب ديالك راه موثق كهوست.",
     success: "تصيفط الطلب بنجاح. تسنى موافقة الأدمن.",
@@ -43,25 +36,18 @@ const translations = {
     contact: "تواصل معنا",
     title: "كن مضيفًا",
     subtitle:
-      "أرسل معلوماتك ووثيقة واحدة حتى نتمكن من التحقق من حسابك كمضيف.",
+      "أرسل معلوماتك حتى نراجع الطلب ونفعّل لك حساب المضيف.",
     fullName: "الاسم الكامل",
     phone: "رقم الهاتف",
     city: "المدينة",
     chooseCity: "اختر المدينة",
-    documentType: "نوع الوثيقة",
-    nationalId: "البطاقة الوطنية",
-    passport: "جواز السفر",
-    residenceCard: "بطاقة الإقامة",
     address: "العنوان",
     addressPlaceholder: "الشارع، الحي، المدينة...",
-    uploadDocument: "رفع الوثيقة",
-    documentPreview: "معاينة الوثيقة",
     submit: "إرسال الطلب",
     submitting: "جارٍ الإرسال...",
     cancel: "إلغاء",
     checking: "جارٍ التحقق من الدخول...",
     fillAll: "يرجى ملء جميع الحقول المطلوبة.",
-    uploadRequired: "يرجى رفع الوثيقة.",
     pending: "لديك طلب مضيف قيد المراجعة.",
     verified: "حسابك موثق بالفعل كمضيف.",
     success: "تم إرسال الطلب بنجاح. انتظر موافقة المشرف.",
@@ -73,25 +59,18 @@ const translations = {
     contact: "Contact",
     title: "Become a Host",
     subtitle:
-      "Submit your basic information and one document so we can verify your host account.",
+      "Submit your information so we can review your request and activate your host account.",
     fullName: "Full name",
     phone: "Phone number",
     city: "City",
     chooseCity: "Choose city",
-    documentType: "Document type",
-    nationalId: "National ID",
-    passport: "Passport",
-    residenceCard: "Residence Card",
     address: "Address",
     addressPlaceholder: "Street, area, city...",
-    uploadDocument: "Upload document",
-    documentPreview: "Document preview",
     submit: "Submit request",
     submitting: "Submitting...",
     cancel: "Cancel",
     checking: "Checking access...",
     fillAll: "Please fill all required fields.",
-    uploadRequired: "Please upload your document.",
     pending: "You already have a pending host request.",
     verified: "Your host account is already verified.",
     success: "Host request submitted successfully. Wait for admin approval.",
@@ -103,25 +82,18 @@ const translations = {
     contact: "Contact",
     title: "Devenir hôte",
     subtitle:
-      "Envoyez vos informations et un document pour vérifier votre compte hôte.",
+      "Envoyez vos informations afin que nous puissions examiner votre demande et activer votre compte hôte.",
     fullName: "Nom complet",
     phone: "Téléphone",
     city: "Ville",
     chooseCity: "Choisir la ville",
-    documentType: "Type de document",
-    nationalId: "Carte nationale",
-    passport: "Passeport",
-    residenceCard: "Carte de séjour",
     address: "Adresse",
     addressPlaceholder: "Rue, quartier, ville...",
-    uploadDocument: "Télécharger le document",
-    documentPreview: "Aperçu du document",
     submit: "Envoyer la demande",
     submitting: "Envoi...",
     cancel: "Annuler",
     checking: "Vérification de l’accès...",
     fillAll: "Veuillez remplir tous les champs obligatoires.",
-    uploadRequired: "Veuillez télécharger votre document.",
     pending: "Vous avez déjà une demande en attente.",
     verified: "Votre compte hôte est déjà vérifié.",
     success: "Demande envoyée avec succès. Attendez l’approbation de l’admin.",
@@ -133,25 +105,18 @@ const translations = {
     contact: "Contacto",
     title: "Ser anfitrión",
     subtitle:
-      "Envía tu información básica y un documento para verificar tu cuenta de anfitrión.",
+      "Envía tu información para que podamos revisar tu solicitud y activar tu cuenta de anfitrión.",
     fullName: "Nombre completo",
     phone: "Teléfono",
     city: "Ciudad",
     chooseCity: "Elegir ciudad",
-    documentType: "Tipo de documento",
-    nationalId: "Documento nacional",
-    passport: "Pasaporte",
-    residenceCard: "Tarjeta de residencia",
     address: "Dirección",
     addressPlaceholder: "Calle, zona, ciudad...",
-    uploadDocument: "Subir documento",
-    documentPreview: "Vista previa del documento",
     submit: "Enviar solicitud",
     submitting: "Enviando...",
     cancel: "Cancelar",
     checking: "Verificando acceso...",
     fillAll: "Completa todos los campos requeridos.",
-    uploadRequired: "Sube tu documento.",
     pending: "Ya tienes una solicitud pendiente.",
     verified: "Tu cuenta de anfitrión ya está verificada.",
     success: "Solicitud enviada con éxito. Espera la aprobación del admin.",
@@ -169,10 +134,6 @@ export default function BecomeHostPage() {
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
   const [address, setAddress] = useState("");
-  const [documentType, setDocumentType] = useState("National ID");
-
-  const [documentFile, setDocumentFile] = useState<File | null>(null);
-  const [documentPreview, setDocumentPreview] = useState("");
 
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -224,38 +185,6 @@ export default function BecomeHostPage() {
     loadUser();
   }, [t.pending, t.verified]);
 
-  const handleDocumentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] || null;
-    setDocumentFile(file);
-
-    if (file && file.type.startsWith("image/")) {
-      setDocumentPreview(URL.createObjectURL(file));
-    } else {
-      setDocumentPreview("");
-    }
-  };
-
-  const uploadFile = async (file: File, folder: string, userId: string) => {
-    const fileExt = file.name.split(".").pop();
-    const fileName = `${userId}/${folder}-${Date.now()}-${Math.random()
-      .toString(36)
-      .slice(2)}.${fileExt}`;
-
-    const { error } = await supabase.storage
-      .from("host-documents")
-      .upload(fileName, file);
-
-    if (error) {
-      throw new Error(error.message);
-    }
-
-    const { data } = supabase.storage
-      .from("host-documents")
-      .getPublicUrl(fileName);
-
-    return data.publicUrl;
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -264,13 +193,8 @@ export default function BecomeHostPage() {
       return;
     }
 
-    if (!fullName || !phone || !city || !address || !documentType) {
+    if (!fullName || !phone || !city || !address) {
       setErrorMessage(t.fillAll);
-      return;
-    }
-
-    if (!documentFile) {
-      setErrorMessage(t.uploadRequired);
       return;
     }
 
@@ -279,12 +203,6 @@ export default function BecomeHostPage() {
     setMessage("");
 
     try {
-      const documentUrl = await uploadFile(
-        documentFile,
-        "document",
-        currentUser.id
-      );
-
       const { error: requestError } = await supabase
         .from("host_requests")
         .insert([
@@ -294,9 +212,9 @@ export default function BecomeHostPage() {
             phone,
             city,
             address,
-            document_type: documentType,
+            document_type: "Not required",
             document_number: "",
-            document_url: documentUrl,
+            document_url: "",
             selfie_url: "",
             status: "pending",
           },
@@ -306,9 +224,20 @@ export default function BecomeHostPage() {
         throw new Error(requestError.message);
       }
 
+      const { error: profileError } = await supabase
+        .from("profiles")
+        .update({
+          full_name: fullName,
+          phone,
+          host_status: "pending",
+        })
+        .eq("id", currentUser.id);
+
+      if (profileError) {
+        throw new Error(profileError.message);
+      }
+
       setMessage(t.success);
-      setDocumentFile(null);
-      setDocumentPreview("");
       setAddress("");
     } catch (error: any) {
       setErrorMessage(error.message || t.error);
@@ -423,7 +352,7 @@ export default function BecomeHostPage() {
               />
             </div>
 
-            <div>
+            <div className="md:col-span-2">
               <label className="block text-sm font-semibold mb-2 text-start">
                 {t.city}
               </label>
@@ -442,22 +371,6 @@ export default function BecomeHostPage() {
               </select>
             </div>
 
-            <div>
-              <label className="block text-sm font-semibold mb-2 text-start">
-                {t.documentType}
-              </label>
-              <select
-                value={documentType}
-                onChange={(e) => setDocumentType(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none bg-white text-start"
-                required
-              >
-                <option value="National ID">{t.nationalId}</option>
-                <option value="Passport">{t.passport}</option>
-                <option value="Residence Card">{t.residenceCard}</option>
-              </select>
-            </div>
-
             <div className="md:col-span-2">
               <label className="block text-sm font-semibold mb-2 text-start">
                 {t.address}
@@ -470,32 +383,6 @@ export default function BecomeHostPage() {
                 required
               />
             </div>
-
-            <div className="md:col-span-2">
-              <label className="block text-sm font-semibold mb-2 text-start">
-                {t.uploadDocument}
-              </label>
-              <input
-                type="file"
-                accept="image/*,.pdf"
-                onChange={handleDocumentChange}
-                className="w-full border rounded-xl p-3 outline-none"
-                required
-              />
-            </div>
-
-            {documentPreview && (
-              <div className="md:col-span-2">
-                <p className="text-sm font-medium mb-2 text-start">
-                  {t.documentPreview}
-                </p>
-                <img
-                  src={documentPreview}
-                  alt="Document preview"
-                  className="w-full max-w-md h-56 object-cover rounded-2xl shadow"
-                />
-              </div>
-            )}
 
             <div className="md:col-span-2 flex flex-wrap gap-4 pt-2">
               <button
