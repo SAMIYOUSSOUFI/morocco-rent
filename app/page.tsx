@@ -253,7 +253,7 @@ export default function Home() {
 
         @keyframes softZoom {
           from {
-            transform: scale(1.05);
+            transform: scale(1.04);
           }
           to {
             transform: scale(1);
@@ -294,10 +294,10 @@ export default function Home() {
         className="relative min-h-screen bg-cover bg-center hero-bg-zoom"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80')",
+            "url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=90')",
         }}
       >
-        <div className="absolute inset-0 bg-black/35"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/15 to-black/10"></div>
 
         <nav className="relative z-10 animate-fade-down">
           <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-white">
@@ -396,7 +396,7 @@ export default function Home() {
               {t.heroTitle}
             </h2>
 
-            <p className="text-xl md:text-2xl text-white/90 mb-10 text-start animate-fade-up-delay-1">
+            <p className="text-xl md:text-2xl text-white mb-10 text-start animate-fade-up-delay-1">
               {t.heroText}
             </p>
           </div>
