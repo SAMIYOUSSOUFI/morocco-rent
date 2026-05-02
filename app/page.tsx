@@ -26,6 +26,7 @@ const translations = {
     home: "الرئيسية",
     listings: "الغرف",
     host: "زيد إعلان",
+    about: "علينا",
     contact: "تواصل معنا",
     admin: "دخول الأدمن",
     addListing: "زيد سكن",
@@ -51,6 +52,7 @@ const translations = {
     home: "الرئيسية",
     listings: "الغرف",
     host: "أضف إعلانًا",
+    about: "من نحن",
     contact: "تواصل معنا",
     admin: "دخول المشرف",
     addListing: "أضف سكنًا",
@@ -76,6 +78,7 @@ const translations = {
     home: "Home",
     listings: "Rooms",
     host: "Add Listing",
+    about: "About",
     contact: "Contact",
     admin: "Admin Login",
     addListing: "Add Listing",
@@ -101,6 +104,7 @@ const translations = {
     home: "Accueil",
     listings: "Chambres",
     host: "Ajouter une annonce",
+    about: "À propos",
     contact: "Contact",
     admin: "Connexion admin",
     addListing: "Ajouter un logement",
@@ -126,6 +130,7 @@ const translations = {
     home: "Inicio",
     listings: "Habitaciones",
     host: "Agregar anuncio",
+    about: "Sobre nosotros",
     contact: "Contacto",
     admin: "Login admin",
     addListing: "Agregar alojamiento",
@@ -246,6 +251,7 @@ export default function Home() {
               <a href="/">{t.home}</a>
               <a href="/listings">{t.listings}</a>
               <a href="/host">{t.host}</a>
+              <a href="/about">{t.about}</a>
               <a href="/contact">{t.contact}</a>
             </div>
 
