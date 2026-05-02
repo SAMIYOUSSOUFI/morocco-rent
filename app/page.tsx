@@ -18,7 +18,7 @@ type Property = {
 };
 
 const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85";
+  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80";
 
 const translations = {
   darija: {
@@ -294,10 +294,10 @@ export default function Home() {
         className="relative min-h-screen bg-cover bg-center hero-bg-zoom"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=80')",
+            "url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80')",
         }}
       >
-        <div className="absolute inset-0 bg-black/50"></div>
+        <div className="absolute inset-0 bg-black/55"></div>
 
         <nav className="relative z-10 animate-fade-down">
           <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between text-white">
@@ -403,7 +403,7 @@ export default function Home() {
 
           <form
             onSubmit={handleSearch}
-            className="bg-white rounded-2xl shadow-2xl p-4 md:p-5 max-w-5xl animate-fade-up-delay-2 transition duration-300 hover:shadow-[0_20px_70px_rgba(0,0,0,0.28)]"
+            className="bg-white/95 backdrop-blur-sm rounded-2xl shadow-2xl p-4 md:p-5 max-w-5xl animate-fade-up-delay-2 transition duration-300 hover:shadow-[0_20px_70px_rgba(0,0,0,0.28)]"
           >
             <div className="grid md:grid-cols-4 gap-4 items-center">
               <div className="border rounded-xl px-4 py-4 text-gray-700 transition duration-300 hover:border-slate-900 hover:-translate-y-1">
@@ -413,7 +413,7 @@ export default function Home() {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder={t.cityPlaceholder}
-                  className="w-full outline-none text-start"
+                  className="w-full outline-none text-start bg-transparent"
                 />
               </div>
 
@@ -426,7 +426,7 @@ export default function Home() {
                   value={university}
                   onChange={(e) => setUniversity(e.target.value)}
                   placeholder={t.universityPlaceholder}
-                  className="w-full outline-none text-start"
+                  className="w-full outline-none text-start bg-transparent"
                 />
               </div>
 
@@ -438,7 +438,7 @@ export default function Home() {
                   type="date"
                   value={moveIn}
                   onChange={(e) => setMoveIn(e.target.value)}
-                  className="w-full outline-none text-start"
+                  className="w-full outline-none text-start bg-transparent"
                 />
               </div>
 
