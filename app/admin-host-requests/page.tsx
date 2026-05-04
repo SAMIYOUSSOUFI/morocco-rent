@@ -147,7 +147,7 @@ export default function AdminHostRequestsPage() {
           </div>
 
           <div className="flex gap-3">
-            
+            <a
               href="/admin"
               className="border border-gray-300 bg-white px-5 py-3 rounded-xl"
             >
@@ -203,7 +203,7 @@ export default function AdminHostRequestsPage() {
 
                 <div className="flex flex-wrap gap-4 mb-6">
                   {request.document_url && (
-                    
+                    <a
                       href={request.document_url}
                       target="_blank"
                       rel="noreferrer"
