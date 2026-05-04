@@ -26,16 +26,26 @@ export default function AdminHostRequestsPage() {
   const [loading, setLoading] = useState(true);
   const [requests, setRequests] = useState<HostRequest[]>([]);
   const [errorMessage, setErrorMessage] = useState("");
+  const [processingId, setProcessingId] = useState<number | null>(null);
 
   useEffect(() => {
     const checkAdminAndLoad = async () => {
+      setCheckingAuth(true);
+      setLoading(true);
+
       const {
         data: { user },
+        error: userError,
       } = await supabase.auth.getUser();
+
+      if (userError || !user) {
+        router.push("/admin-login");
+        return;
+      }
 
       const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL;
 
-      if (!user || user.email !== adminEmail) {
+      if (user.email !== adminEmail) {
         router.push("/admin-login");
         return;
       }
@@ -45,6 +55,7 @@ export default function AdminHostRequestsPage() {
       const { data, error } = await supabase
         .from("host_requests")
         .select("*")
+        .eq("status", "pending")
         .order("created_at", { ascending: false });
 
       if (error) {
@@ -60,9 +71,16 @@ export default function AdminHostRequestsPage() {
     checkAdminAndLoad();
   }, [router]);
 
+  const removeRequestFromPage = (requestId: number) => {
+    setRequests((prev) => prev.filter((item) => item.id !== requestId));
+  };
+
   const handleApprove = async (request: HostRequest) => {
     const confirmed = window.confirm("Approve this host request?");
     if (!confirmed) return;
+
+    setProcessingId(request.id);
+    setErrorMessage("");
 
     const { error: requestError } = await supabase
       .from("host_requests")
@@ -71,6 +89,7 @@ export default function AdminHostRequestsPage() {
 
     if (requestError) {
       alert(requestError.message);
+      setProcessingId(null);
       return;
     }
 
@@ -79,24 +98,26 @@ export default function AdminHostRequestsPage() {
       .update({
         role: "host",
         host_status: "verified",
+        is_host: true,
       })
       .eq("id", request.user_id);
 
     if (profileError) {
       alert(profileError.message);
+      setProcessingId(null);
       return;
     }
 
-    setRequests((prev) =>
-      prev.map((item) =>
-        item.id === request.id ? { ...item, status: "verified" } : item
-      )
-    );
+    removeRequestFromPage(request.id);
+    setProcessingId(null);
   };
 
   const handleReject = async (request: HostRequest) => {
     const confirmed = window.confirm("Reject this host request?");
     if (!confirmed) return;
+
+    setProcessingId(request.id);
+    setErrorMessage("");
 
     const { error: requestError } = await supabase
       .from("host_requests")
@@ -105,6 +126,7 @@ export default function AdminHostRequestsPage() {
 
     if (requestError) {
       alert(requestError.message);
+      setProcessingId(null);
       return;
     }
 
@@ -112,19 +134,18 @@ export default function AdminHostRequestsPage() {
       .from("profiles")
       .update({
         host_status: "rejected",
+        is_host: false,
       })
       .eq("id", request.user_id);
 
     if (profileError) {
       alert(profileError.message);
+      setProcessingId(null);
       return;
     }
 
-    setRequests((prev) =>
-      prev.map((item) =>
-        item.id === request.id ? { ...item, status: "rejected" } : item
-      )
-    );
+    removeRequestFromPage(request.id);
+    setProcessingId(null);
   };
 
   if (checkingAuth || loading) {
@@ -142,14 +163,14 @@ export default function AdminHostRequestsPage() {
           <div>
             <h1 className="text-4xl font-bold">Host Verification Requests</h1>
             <p className="text-gray-600 mt-2">
-              Approve or reject host verification submissions.
+              Approve or reject pending host verification submissions.
             </p>
           </div>
 
           <div className="flex gap-3">
             <a
               href="/admin"
-              className="border border-gray-300 bg-white px-5 py-3 rounded-xl"
+              className="border border-gray-300 bg-white px-5 py-3 rounded-xl hover:bg-gray-50"
             >
               Back to Admin
             </a>
@@ -164,75 +185,107 @@ export default function AdminHostRequestsPage() {
 
         {requests.length === 0 ? (
           <div className="bg-white rounded-2xl shadow p-8">
-            <p className="text-lg">No host requests found.</p>
+            <p className="text-lg font-medium">No pending host requests found.</p>
+            <p className="text-gray-600 mt-2">
+              Approved or rejected requests will not appear here.
+            </p>
           </div>
         ) : (
           <div className="space-y-6">
-            {requests.map((request) => (
-              <div
-                key={request.id}
-                className="bg-white rounded-2xl shadow p-6"
-              >
-                <div className="grid md:grid-cols-2 gap-4 mb-5">
-                  <p>
-                    <span className="font-semibold">Request ID:</span> {request.id}
-                  </p>
-                  <p>
-                    <span className="font-semibold">Status:</span> {request.status}
-                  </p>
-                  <p>
-                    <span className="font-semibold">Full name:</span> {request.full_name}
-                  </p>
-                  <p>
-                    <span className="font-semibold">Phone:</span> {request.phone}
-                  </p>
-                  <p>
-                    <span className="font-semibold">City:</span> {request.city || "-"}
-                  </p>
-                  <p>
-                    <span className="font-semibold">Address:</span> {request.address || "-"}
-                  </p>
-                  <p>
-                    <span className="font-semibold">Document type:</span> {request.document_type}
-                  </p>
-                  <p>
-                    <span className="font-semibold">Submitted:</span>{" "}
-                    {new Date(request.created_at).toLocaleString()}
-                  </p>
-                </div>
+            {requests.map((request) => {
+              const isProcessing = processingId === request.id;
 
-                <div className="flex flex-wrap gap-4 mb-6">
-                  {request.document_url && (
-                    <a
-                      href={request.document_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="bg-slate-900 text-white px-5 py-3 rounded-xl"
+              return (
+                <div
+                  key={request.id}
+                  className="bg-white rounded-2xl shadow p-6"
+                >
+                  <div className="grid md:grid-cols-2 gap-4 mb-5">
+                    <p>
+                      <span className="font-semibold">Request ID:</span>{" "}
+                      {request.id}
+                    </p>
+
+                    <p>
+                      <span className="font-semibold">Status:</span>{" "}
+                      {request.status}
+                    </p>
+
+                    <p>
+                      <span className="font-semibold">Full name:</span>{" "}
+                      {request.full_name}
+                    </p>
+
+                    <p>
+                      <span className="font-semibold">Phone:</span>{" "}
+                      {request.phone}
+                    </p>
+
+                    <p>
+                      <span className="font-semibold">City:</span>{" "}
+                      {request.city || "-"}
+                    </p>
+
+                    <p>
+                      <span className="font-semibold">Address:</span>{" "}
+                      {request.address || "-"}
+                    </p>
+
+                    <p>
+                      <span className="font-semibold">Document type:</span>{" "}
+                      {request.document_type}
+                    </p>
+
+                    <p>
+                      <span className="font-semibold">Submitted:</span>{" "}
+                      {new Date(request.created_at).toLocaleString()}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-4 mb-6">
+                    {request.document_url && (
+                      <a
+                        href={request.document_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="bg-slate-900 text-white px-5 py-3 rounded-xl hover:bg-slate-800"
+                      >
+                        Open Document
+                      </a>
+                    )}
+
+                    {request.selfie_url && (
+                      <a
+                        href={request.selfie_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="bg-slate-700 text-white px-5 py-3 rounded-xl hover:bg-slate-600"
+                      >
+                        Open Selfie
+                      </a>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap gap-3">
+                    <button
+                      onClick={() => handleApprove(request)}
+                      disabled={isProcessing}
+                      className="bg-green-600 text-white px-5 py-3 rounded-xl font-semibold disabled:opacity-50 hover:bg-green-700"
                     >
-                      Open Document
-                    </a>
-                  )}
-                </div>
+                      {isProcessing ? "Processing..." : "Approve"}
+                    </button>
 
-                <div className="flex flex-wrap gap-3">
-                  <button
-                    onClick={() => handleApprove(request)}
-                    disabled={request.status === "verified"}
-                    className="bg-green-600 text-white px-5 py-3 rounded-xl font-semibold disabled:opacity-50"
-                  >
-                    Approve
-                  </button>
-
-                  <button
-                    onClick={() => handleReject(request)}
-                    disabled={request.status === "rejected"}
-                    className="bg-red-600 text-white px-5 py-3 rounded-xl font-semibold disabled:opacity-50"
-                  >
-                    Reject
-                  </button>
+                    <button
+                      onClick={() => handleReject(request)}
+                      disabled={isProcessing}
+                      className="bg-red-600 text-white px-5 py-3 rounded-xl font-semibold disabled:opacity-50 hover:bg-red-700"
+                    >
+                      {isProcessing ? "Processing..." : "Reject"}
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
