@@ -293,8 +293,7 @@ export default function Home() {
       <section
         className="relative min-h-screen bg-cover bg-center hero-bg-zoom"
         style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=90')",
+          backgroundImage: "url('/moroccan-campus-bg.png')",
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/15 to-black/10"></div>
