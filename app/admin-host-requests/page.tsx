@@ -76,10 +76,7 @@ export default function AdminHostRequestsPage() {
 
     const { error: profileError } = await supabase
       .from("profiles")
-      .update({
-        role: "host",
-        host_status: "verified",
-      })
+      .update({ role: "host", host_status: "verified", is_host: true })
       .eq("id", request.user_id);
 
     if (profileError) {
@@ -87,11 +84,7 @@ export default function AdminHostRequestsPage() {
       return;
     }
 
-    setRequests((prev) =>
-      prev.map((item) =>
-        item.id === request.id ? { ...item, status: "verified" } : item
-      )
-    );
+    setRequests((prev) => prev.filter((item) => item.id !== request.id));
   };
 
   const handleReject = async (request: HostRequest) => {
@@ -110,9 +103,7 @@ export default function AdminHostRequestsPage() {
 
     const { error: profileError } = await supabase
       .from("profiles")
-      .update({
-        host_status: "rejected",
-      })
+      .update({ host_status: "rejected" })
       .eq("id", request.user_id);
 
     if (profileError) {
@@ -120,11 +111,7 @@ export default function AdminHostRequestsPage() {
       return;
     }
 
-    setRequests((prev) =>
-      prev.map((item) =>
-        item.id === request.id ? { ...item, status: "rejected" } : item
-      )
-    );
+    setRequests((prev) => prev.filter((item) => item.id !== request.id));
   };
 
   if (checkingAuth || loading) {
@@ -147,7 +134,7 @@ export default function AdminHostRequestsPage() {
           </div>
 
           <div className="flex gap-3">
-            <a
+            
               href="/admin"
               className="border border-gray-300 bg-white px-5 py-3 rounded-xl"
             >
@@ -203,7 +190,7 @@ export default function AdminHostRequestsPage() {
 
                 <div className="flex flex-wrap gap-4 mb-6">
                   {request.document_url && (
-                    <a
+                    
                       href={request.document_url}
                       target="_blank"
                       rel="noreferrer"
