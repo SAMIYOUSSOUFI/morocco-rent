@@ -76,7 +76,10 @@ export default function AdminHostRequestsPage() {
 
     const { error: profileError } = await supabase
       .from("profiles")
-      .update({ role: "host", host_status: "verified", is_host: true })
+      .update({
+        role: "host",
+        host_status: "verified",
+      })
       .eq("id", request.user_id);
 
     if (profileError) {
@@ -84,7 +87,11 @@ export default function AdminHostRequestsPage() {
       return;
     }
 
-    setRequests((prev) => prev.filter((item) => item.id !== request.id));
+    setRequests((prev) =>
+      prev.map((item) =>
+        item.id === request.id ? { ...item, status: "verified" } : item
+      )
+    );
   };
 
   const handleReject = async (request: HostRequest) => {
@@ -103,7 +110,9 @@ export default function AdminHostRequestsPage() {
 
     const { error: profileError } = await supabase
       .from("profiles")
-      .update({ host_status: "rejected" })
+      .update({
+        host_status: "rejected",
+      })
       .eq("id", request.user_id);
 
     if (profileError) {
@@ -111,7 +120,11 @@ export default function AdminHostRequestsPage() {
       return;
     }
 
-    setRequests((prev) => prev.filter((item) => item.id !== request.id));
+    setRequests((prev) =>
+      prev.map((item) =>
+        item.id === request.id ? { ...item, status: "rejected" } : item
+      )
+    );
   };
 
   if (checkingAuth || loading) {
