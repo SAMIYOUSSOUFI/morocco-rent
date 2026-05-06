@@ -39,6 +39,8 @@ const translations = {
     login: "دخول",
     signup: "إنشاء حساب",
     logout: "خروج",
+    account: "الحساب",
+    signedInAs: "داخل ب",
     heroTitle: "لقى سكن الطلبة قريب للجامعة ديالك فالمغرب",
     heroText: "غرف، ستوديوهات وشقق مشتركة موجدين خصيصًا للطلبة.",
     city: "المدينة",
@@ -65,6 +67,8 @@ const translations = {
     login: "تسجيل الدخول",
     signup: "إنشاء حساب",
     logout: "تسجيل الخروج",
+    account: "الحساب",
+    signedInAs: "مسجل باسم",
     heroTitle: "اعثر على سكن طلابي قريب من جامعتك في المغرب",
     heroText: "غرف، شقق مشتركة، واستوديوهات مخصصة للطلاب.",
     city: "المدينة",
@@ -91,6 +95,8 @@ const translations = {
     login: "Log in",
     signup: "Sign up",
     logout: "Log out",
+    account: "Account",
+    signedInAs: "Signed in as",
     heroTitle: "Find student housing near your campus in Morocco",
     heroText: "Rooms, shared apartments and studios made for students.",
     city: "City",
@@ -117,6 +123,8 @@ const translations = {
     login: "Connexion",
     signup: "Créer un compte",
     logout: "Déconnexion",
+    account: "Compte",
+    signedInAs: "Connecté avec",
     heroTitle: "Trouvez un logement étudiant près de votre campus au Maroc",
     heroText: "Chambres, appartements partagés et studios pour étudiants.",
     city: "Ville",
@@ -143,6 +151,8 @@ const translations = {
     login: "Iniciar sesión",
     signup: "Crear cuenta",
     logout: "Cerrar sesión",
+    account: "Cuenta",
+    signedInAs: "Conectado como",
     heroTitle: "Encuentra alojamiento estudiantil cerca de tu campus en Marruecos",
     heroText: "Habitaciones, pisos compartidos y estudios para estudiantes.",
     city: "Ciudad",
@@ -170,6 +180,7 @@ export default function Home() {
   const [showAdminButton, setShowAdminButton] = useState(false);
   const [currentUser, setCurrentUser] = useState<any>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
 
   useEffect(() => {
     setLang(getSavedLanguage());
@@ -361,12 +372,44 @@ export default function Home() {
                   </a>
                 </>
               ) : (
-                <button
-                  onClick={handleLogout}
-                  className="rounded-xl border border-white px-5 py-2 text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-black"
-                >
-                  {t.logout}
-                </button>
+                <div className="relative">
+                  <button
+                    onClick={() => setAccountMenuOpen(!accountMenuOpen)}
+                    className="rounded-xl bg-white px-5 py-2 text-black transition duration-300 hover:-translate-y-1 hover:opacity-90"
+                  >
+                    {t.account}
+                  </button>
+
+                  {accountMenuOpen && (
+                    <div className="absolute right-0 z-50 mt-3 w-72 rounded-2xl bg-white p-4 text-slate-900 shadow-2xl">
+                      <p className="text-sm text-gray-500">{t.signedInAs}</p>
+                      <p className="mb-4 break-all font-semibold">
+                        {currentUser.email}
+                      </p>
+
+                      <a
+                        href="/host"
+                        className="block rounded-xl px-4 py-3 hover:bg-slate-100"
+                      >
+                        {t.addListing}
+                      </a>
+
+                      <a
+                        href="/become-host"
+                        className="block rounded-xl px-4 py-3 hover:bg-slate-100"
+                      >
+                        {t.becomeHost}
+                      </a>
+
+                      <button
+                        onClick={handleLogout}
+                        className="mt-3 w-full rounded-xl bg-slate-900 px-4 py-3 text-white"
+                      >
+                        {t.logout}
+                      </button>
+                    </div>
+                  )}
+                </div>
               )}
 
               {showAdminButton && (
@@ -405,21 +448,34 @@ export default function Home() {
           {mobileMenuOpen && (
             <div className="mx-4 rounded-2xl bg-white/95 p-4 text-slate-900 shadow-2xl md:hidden">
               <div className="grid gap-3 text-base font-semibold">
+                {currentUser && (
+                  <div className="rounded-2xl bg-slate-100 p-4">
+                    <p className="text-sm text-gray-500">{t.account}</p>
+                    <p className="break-all font-semibold">
+                      {currentUser.email}
+                    </p>
+                  </div>
+                )}
+
                 <a href="/" className="rounded-xl px-4 py-3 hover:bg-slate-100">
                   {t.home}
                 </a>
+
                 <a
                   href="/listings"
                   className="rounded-xl px-4 py-3 hover:bg-slate-100"
                 >
                   {t.listings}
                 </a>
+
                 <a href="/host" className="rounded-xl px-4 py-3 hover:bg-slate-100">
                   {t.host}
                 </a>
+
                 <a href="/about" className="rounded-xl px-4 py-3 hover:bg-slate-100">
                   {t.about}
                 </a>
+
                 <a
                   href="/contact"
                   className="rounded-xl px-4 py-3 hover:bg-slate-100"
@@ -447,6 +503,7 @@ export default function Home() {
                     >
                       {t.login}
                     </a>
+
                     <a
                       href="/signup"
                       className="rounded-xl bg-slate-900 px-4 py-3 text-center text-white"
@@ -455,12 +512,28 @@ export default function Home() {
                     </a>
                   </div>
                 ) : (
-                  <button
-                    onClick={handleLogout}
-                    className="rounded-xl border border-slate-900 px-4 py-3"
-                  >
-                    {t.logout}
-                  </button>
+                  <>
+                    <a
+                      href="/become-host"
+                      className="rounded-xl border border-slate-900 px-4 py-3 text-center"
+                    >
+                      {t.becomeHost}
+                    </a>
+
+                    <a
+                      href="/host"
+                      className="rounded-xl bg-slate-900 px-4 py-3 text-center text-white"
+                    >
+                      {t.addListing}
+                    </a>
+
+                    <button
+                      onClick={handleLogout}
+                      className="rounded-xl border border-slate-900 px-4 py-3"
+                    >
+                      {t.logout}
+                    </button>
+                  </>
                 )}
 
                 {showAdminButton && (
@@ -471,20 +544,6 @@ export default function Home() {
                     {t.admin}
                   </a>
                 )}
-
-                <a
-                  href="/become-host"
-                  className="rounded-xl border border-slate-900 px-4 py-3 text-center"
-                >
-                  {t.becomeHost}
-                </a>
-
-                <a
-                  href="/host"
-                  className="rounded-xl bg-slate-900 px-4 py-3 text-center text-white"
-                >
-                  {t.addListing}
-                </a>
               </div>
             </div>
           )}
