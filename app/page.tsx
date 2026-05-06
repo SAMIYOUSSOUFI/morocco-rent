@@ -41,6 +41,7 @@ const translations = {
     logout: "خروج",
     account: "الحساب",
     signedInAs: "داخل ب",
+    menu: "Menu",
     heroTitle: "لقى سكن الطلبة قريب للجامعة ديالك فالمغرب",
     heroText: "غرف، ستوديوهات وشقق مشتركة موجدين خصيصًا للطلبة.",
     city: "المدينة",
@@ -69,6 +70,7 @@ const translations = {
     logout: "تسجيل الخروج",
     account: "الحساب",
     signedInAs: "مسجل باسم",
+    menu: "القائمة",
     heroTitle: "اعثر على سكن طلابي قريب من جامعتك في المغرب",
     heroText: "غرف، شقق مشتركة، واستوديوهات مخصصة للطلاب.",
     city: "المدينة",
@@ -97,6 +99,7 @@ const translations = {
     logout: "Log out",
     account: "Account",
     signedInAs: "Signed in as",
+    menu: "Menu",
     heroTitle: "Find student housing near your campus in Morocco",
     heroText: "Rooms, shared apartments and studios made for students.",
     city: "City",
@@ -125,6 +128,7 @@ const translations = {
     logout: "Déconnexion",
     account: "Compte",
     signedInAs: "Connecté avec",
+    menu: "Menu",
     heroTitle: "Trouvez un logement étudiant près de votre campus au Maroc",
     heroText: "Chambres, appartements partagés et studios pour étudiants.",
     city: "Ville",
@@ -153,6 +157,7 @@ const translations = {
     logout: "Cerrar sesión",
     account: "Cuenta",
     signedInAs: "Conectado como",
+    menu: "Menú",
     heroTitle: "Encuentra alojamiento estudiantil cerca de tu campus en Marruecos",
     heroText: "Habitaciones, pisos compartidos y estudios para estudiantes.",
     city: "Ciudad",
@@ -179,8 +184,7 @@ export default function Home() {
   const [loadingFeatured, setLoadingFeatured] = useState(true);
   const [showAdminButton, setShowAdminButton] = useState(false);
   const [currentUser, setCurrentUser] = useState<any>(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     setLang(getSavedLanguage());
@@ -315,9 +319,9 @@ export default function Home() {
       >
         <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/25 to-black/15"></div>
 
-        <nav className="relative z-10 animate-fade-down">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 text-white md:px-6 md:py-6">
-            <a href="/" className="flex items-center">
+        <nav className="relative z-20 animate-fade-down">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 text-white md:px-6 md:py-6">
+            <a href="/" className="flex shrink-0 items-center">
               <img
                 src="/logo.png"
                 alt="Maskan Student Logo"
@@ -325,7 +329,7 @@ export default function Home() {
               />
             </a>
 
-            <div className="hidden items-center gap-8 text-lg md:flex">
+            <div className="hidden items-center gap-7 text-lg md:flex">
               <a href="/" className="transition hover:text-white/70">
                 {t.home}
               </a>
@@ -333,7 +337,7 @@ export default function Home() {
                 {t.listings}
               </a>
               <a href="/host" className="transition hover:text-white/70">
-                {t.host}
+                {t.addListing}
               </a>
               <a href="/about" className="transition hover:text-white/70">
                 {t.about}
@@ -343,11 +347,11 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="hidden flex-wrap items-center gap-3 md:flex">
+            <div className="flex items-center gap-2 md:gap-3">
               <select
                 value={lang}
                 onChange={(e) => setLang(e.target.value as Lang)}
-                className="rounded-xl bg-white px-4 py-2 text-black outline-none transition duration-300 hover:scale-105"
+                className="hidden rounded-xl bg-white px-4 py-2 text-black outline-none transition duration-300 hover:scale-105 md:block"
               >
                 <option value="darija">DAR</option>
                 <option value="ar">AR</option>
@@ -356,104 +360,57 @@ export default function Home() {
                 <option value="es">ES</option>
               </select>
 
-              {!currentUser ? (
-                <>
+              {!currentUser && (
+                <div className="hidden items-center gap-2 md:flex">
                   <a
                     href="/login"
                     className="rounded-xl border border-white px-5 py-2 text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-black"
                   >
                     {t.login}
                   </a>
+
                   <a
                     href="/signup"
                     className="rounded-xl bg-white px-5 py-2 text-black transition duration-300 hover:-translate-y-1 hover:opacity-90"
                   >
                     {t.signup}
                   </a>
-                </>
-              ) : (
-                <div className="relative">
-                  <button
-                    onClick={() => setAccountMenuOpen(!accountMenuOpen)}
-                    className="rounded-xl bg-white px-5 py-2 text-black transition duration-300 hover:-translate-y-1 hover:opacity-90"
-                  >
-                    {t.account}
-                  </button>
-
-                  {accountMenuOpen && (
-                    <div className="absolute right-0 z-50 mt-3 w-72 rounded-2xl bg-white p-4 text-slate-900 shadow-2xl">
-                      <p className="text-sm text-gray-500">{t.signedInAs}</p>
-                      <p className="mb-4 break-all font-semibold">
-                        {currentUser.email}
-                      </p>
-
-                      <a
-                        href="/host"
-                        className="block rounded-xl px-4 py-3 hover:bg-slate-100"
-                      >
-                        {t.addListing}
-                      </a>
-
-                      <a
-                        href="/become-host"
-                        className="block rounded-xl px-4 py-3 hover:bg-slate-100"
-                      >
-                        {t.becomeHost}
-                      </a>
-
-                      <button
-                        onClick={handleLogout}
-                        className="mt-3 w-full rounded-xl bg-slate-900 px-4 py-3 text-white"
-                      >
-                        {t.logout}
-                      </button>
-                    </div>
-                  )}
                 </div>
               )}
 
-              {showAdminButton && (
-                <a
-                  href="/admin-login"
-                  className="rounded-xl border border-white px-5 py-2 text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-black"
-                >
-                  {t.admin}
-                </a>
-              )}
-
-              <a
-                href="/become-host"
-                className="rounded-xl border border-white px-5 py-2 text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-black"
+              <button
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="rounded-xl border border-white/70 px-4 py-2 text-2xl leading-none text-white transition hover:bg-white hover:text-black"
+                aria-label="Open menu"
               >
-                {t.becomeHost}
-              </a>
-
-              <a
-                href="/host"
-                className="rounded-xl bg-slate-900 px-5 py-2 text-white transition duration-300 hover:-translate-y-1 hover:scale-105 hover:opacity-90"
-              >
-                {t.addListing}
-              </a>
+                {menuOpen ? "×" : "☰"}
+              </button>
             </div>
-
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="rounded-xl border border-white/70 px-4 py-2 text-2xl leading-none text-white md:hidden"
-              aria-label="Open menu"
-            >
-              {mobileMenuOpen ? "×" : "☰"}
-            </button>
           </div>
 
-          {mobileMenuOpen && (
-            <div className="mx-4 rounded-2xl bg-white/95 p-4 text-slate-900 shadow-2xl md:hidden">
+          {menuOpen && (
+            <div className="mx-4 rounded-2xl bg-white/95 p-4 text-slate-900 shadow-2xl md:absolute md:right-6 md:top-24 md:mx-0 md:w-80">
               <div className="grid gap-3 text-base font-semibold">
-                {currentUser && (
+                {currentUser ? (
                   <div className="rounded-2xl bg-slate-100 p-4">
                     <p className="text-sm text-gray-500">{t.account}</p>
-                    <p className="break-all font-semibold">
-                      {currentUser.email}
-                    </p>
+                    <p className="break-all font-semibold">{currentUser.email}</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-3 md:hidden">
+                    <a
+                      href="/login"
+                      className="rounded-xl border border-slate-900 px-4 py-3 text-center"
+                    >
+                      {t.login}
+                    </a>
+
+                    <a
+                      href="/signup"
+                      className="rounded-xl bg-slate-900 px-4 py-3 text-center text-white"
+                    >
+                      {t.signup}
+                    </a>
                   </div>
                 )}
 
@@ -469,7 +426,7 @@ export default function Home() {
                 </a>
 
                 <a href="/host" className="rounded-xl px-4 py-3 hover:bg-slate-100">
-                  {t.host}
+                  {t.addListing}
                 </a>
 
                 <a href="/about" className="rounded-xl px-4 py-3 hover:bg-slate-100">
@@ -483,10 +440,26 @@ export default function Home() {
                   {t.contact}
                 </a>
 
+                <a
+                  href="/become-host"
+                  className="rounded-xl px-4 py-3 hover:bg-slate-100"
+                >
+                  {t.becomeHost}
+                </a>
+
+                {showAdminButton && (
+                  <a
+                    href="/admin-login"
+                    className="rounded-xl px-4 py-3 hover:bg-slate-100"
+                  >
+                    {t.admin}
+                  </a>
+                )}
+
                 <select
                   value={lang}
                   onChange={(e) => setLang(e.target.value as Lang)}
-                  className="rounded-xl border border-gray-300 bg-white px-4 py-3 text-black outline-none"
+                  className="rounded-xl border border-gray-300 bg-white px-4 py-3 text-black outline-none md:hidden"
                 >
                   <option value="darija">DAR</option>
                   <option value="ar">AR</option>
@@ -495,54 +468,13 @@ export default function Home() {
                   <option value="es">ES</option>
                 </select>
 
-                {!currentUser ? (
-                  <div className="grid grid-cols-2 gap-3">
-                    <a
-                      href="/login"
-                      className="rounded-xl border border-slate-900 px-4 py-3 text-center"
-                    >
-                      {t.login}
-                    </a>
-
-                    <a
-                      href="/signup"
-                      className="rounded-xl bg-slate-900 px-4 py-3 text-center text-white"
-                    >
-                      {t.signup}
-                    </a>
-                  </div>
-                ) : (
-                  <>
-                    <a
-                      href="/become-host"
-                      className="rounded-xl border border-slate-900 px-4 py-3 text-center"
-                    >
-                      {t.becomeHost}
-                    </a>
-
-                    <a
-                      href="/host"
-                      className="rounded-xl bg-slate-900 px-4 py-3 text-center text-white"
-                    >
-                      {t.addListing}
-                    </a>
-
-                    <button
-                      onClick={handleLogout}
-                      className="rounded-xl border border-slate-900 px-4 py-3"
-                    >
-                      {t.logout}
-                    </button>
-                  </>
-                )}
-
-                {showAdminButton && (
-                  <a
-                    href="/admin-login"
-                    className="rounded-xl border border-slate-900 px-4 py-3 text-center"
+                {currentUser && (
+                  <button
+                    onClick={handleLogout}
+                    className="rounded-xl bg-slate-900 px-4 py-3 text-white"
                   >
-                    {t.admin}
-                  </a>
+                    {t.logout}
+                  </button>
                 )}
               </div>
             </div>
