@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DEFAULT_LANG, Lang, getSavedLanguage, saveLanguage } from "@/lib/language";
+import {
+  DEFAULT_LANG,
+  Lang,
+  getSavedLanguage,
+  saveLanguage,
+} from "@/lib/language";
 import Footer from "@/components/Footer";
 
 const translations = {
@@ -81,9 +86,11 @@ const translations = {
     subtitle:
       "Besoin d’aide pour trouver un logement étudiant ? Vous êtes hôte et vous voulez ajouter une annonce ? Contactez-nous par WhatsApp ou email.",
     studentsTitle: "Pour les étudiants",
-    studentsText: "Posez vos questions sur les chambres, les villes, les universités, les prix ou la réservation.",
+    studentsText:
+      "Posez vos questions sur les chambres, les villes, les universités, les prix ou la réservation.",
     hostsTitle: "Pour les hôtes",
-    hostsText: "Vérifiez votre compte et publiez des annonces de logement étudiant fiables.",
+    hostsText:
+      "Vérifiez votre compte et publiez des annonces de logement étudiant fiables.",
     quickContact: "Contact rapide",
     whatsapp: "Contacter sur WhatsApp",
     email: "Envoyer un email",
@@ -104,9 +111,11 @@ const translations = {
     subtitle:
       "¿Necesitas ayuda para encontrar alojamiento estudiantil? ¿Eres anfitrión y quieres añadir un anuncio? Contáctanos por WhatsApp o email.",
     studentsTitle: "Para estudiantes",
-    studentsText: "Pregunta sobre habitaciones, ciudades, universidades, precios o ayuda con reservas.",
+    studentsText:
+      "Pregunta sobre habitaciones, ciudades, universidades, precios o ayuda con reservas.",
     hostsTitle: "Para anfitriones",
-    hostsText: "Verifica tu cuenta y publica anuncios confiables de alojamiento estudiantil.",
+    hostsText:
+      "Verifica tu cuenta y publica anuncios confiables de alojamiento estudiantil.",
     quickContact: "Contacto rápido",
     whatsapp: "Contactar por WhatsApp",
     email: "Enviar email",
@@ -127,8 +136,8 @@ export default function ContactPage() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
 
-  const whatsappNumber = "212682022035"; // بدلو برقمك بلا +
-  const email = "samiyoussoufi0@gmail.com"; // بدلو بإيميلك
+  const whatsappNumber = "212682022035";
+  const email = "samiyoussoufi0@gmail.com";
 
   useEffect(() => {
     setLang(getSavedLanguage());
@@ -154,9 +163,12 @@ export default function ContactPage() {
   )}`;
 
   return (
-    <main dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#f8f6f2]">
+    <main
+      dir={isRTL ? "rtl" : "ltr"}
+      className="min-h-screen bg-[#f8f6f2] text-slate-900"
+    >
       <section className="bg-slate-900 text-white">
-        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8">
           <a href="/" className="flex items-center gap-3">
             <img
               src="/logo.png"
@@ -165,11 +177,11 @@ export default function ContactPage() {
             />
           </a>
 
-          <div className="flex flex-wrap gap-3 items-center">
+          <div className="flex flex-wrap items-center gap-3">
             <select
               value={lang}
               onChange={(e) => setLang(e.target.value as Lang)}
-              className="bg-white text-black px-4 py-2 rounded-xl outline-none"
+              className="rounded-xl bg-white px-4 py-2 text-black outline-none"
             >
               <option value="darija">DAR</option>
               <option value="ar">AR</option>
@@ -180,14 +192,14 @@ export default function ContactPage() {
 
             <a
               href="/"
-              className="border border-white px-5 py-2 rounded-xl hover:bg-white hover:text-black transition"
+              className="rounded-xl border border-white px-5 py-2 text-white transition hover:bg-white hover:text-black"
             >
               {t.home}
             </a>
 
             <a
               href="/listings"
-              className="bg-white text-black px-5 py-2 rounded-xl hover:opacity-90 transition"
+              className="rounded-xl bg-white px-5 py-2 text-black transition hover:opacity-90"
             >
               {t.listings}
             </a>
@@ -195,48 +207,51 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-6 py-14">
-        <div className="grid lg:grid-cols-2 gap-8 items-start">
+      <section className="mx-auto max-w-6xl px-6 py-14">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
           <div>
-            <h1 className="text-5xl font-bold mb-4 text-start">{t.title}</h1>
-            <p className="text-gray-600 text-lg leading-8 mb-8 text-start">
+            <h1 className="mb-4 text-start text-4xl font-bold text-slate-900 md:text-5xl">
+              {t.title}
+            </h1>
+
+            <p className="mb-8 text-start text-lg leading-8 text-gray-600">
               {t.subtitle}
             </p>
 
-            <div className="grid sm:grid-cols-2 gap-4 mb-8">
-              <div className="bg-white rounded-2xl shadow p-6">
-                <h2 className="text-xl font-bold mb-2 text-start">
+            <div className="mb-8 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl bg-white p-6 text-slate-900 shadow">
+                <h2 className="mb-2 text-start text-xl font-bold text-slate-900">
                   {t.studentsTitle}
                 </h2>
-                <p className="text-gray-600 text-start">{t.studentsText}</p>
+                <p className="text-start text-gray-600">{t.studentsText}</p>
               </div>
 
-              <div className="bg-white rounded-2xl shadow p-6">
-                <h2 className="text-xl font-bold mb-2 text-start">
+              <div className="rounded-2xl bg-white p-6 text-slate-900 shadow">
+                <h2 className="mb-2 text-start text-xl font-bold text-slate-900">
                   {t.hostsTitle}
                 </h2>
-                <p className="text-gray-600 text-start">{t.hostsText}</p>
+                <p className="text-start text-gray-600">{t.hostsText}</p>
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl shadow p-6">
-              <h2 className="text-2xl font-bold mb-3 text-start">
+            <div className="rounded-2xl bg-white p-6 text-slate-900 shadow">
+              <h2 className="mb-3 text-start text-2xl font-bold text-slate-900">
                 {t.quickContact}
               </h2>
 
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <a
                   href={whatsappLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-green-600 text-white px-6 py-4 rounded-xl text-center font-semibold hover:opacity-90 transition"
+                  className="rounded-xl bg-green-600 px-6 py-4 text-center font-semibold text-white transition hover:opacity-90"
                 >
                   {t.whatsapp}
                 </a>
 
                 <a
                   href={emailLink}
-                  className="bg-slate-900 text-white px-6 py-4 rounded-xl text-center font-semibold hover:opacity-90 transition"
+                  className="rounded-xl bg-slate-900 px-6 py-4 text-center font-semibold text-white transition hover:opacity-90"
                 >
                   {t.email}
                 </a>
@@ -244,15 +259,16 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl shadow p-6 md:p-8">
-            <h2 className="text-3xl font-bold mb-2 text-start">
+          <div className="rounded-2xl bg-white p-6 text-slate-900 shadow md:p-8">
+            <h2 className="mb-2 text-start text-3xl font-bold text-slate-900">
               {t.formTitle}
             </h2>
-            <p className="text-gray-600 mb-6 text-start">{t.formText}</p>
+
+            <p className="mb-6 text-start text-gray-600">{t.formText}</p>
 
             <div className="space-y-5">
               <div>
-                <label className="block text-sm font-semibold mb-2 text-start">
+                <label className="mb-2 block text-start text-sm font-semibold text-slate-900">
                   {t.name}
                 </label>
                 <input
@@ -260,19 +276,19 @@ export default function ContactPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t.namePlaceholder}
-                  className="w-full border rounded-xl p-3 outline-none text-start"
+                  className="w-full rounded-xl border border-gray-300 bg-white p-3 text-start text-slate-900 outline-none placeholder:text-gray-400 focus:border-slate-900"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold mb-2 text-start">
+                <label className="mb-2 block text-start text-sm font-semibold text-slate-900">
                   {t.message}
                 </label>
                 <textarea
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.messagePlaceholder}
-                  className="w-full border rounded-xl p-3 outline-none h-36 resize-none text-start"
+                  className="h-36 w-full resize-none rounded-xl border border-gray-300 bg-white p-3 text-start text-slate-900 outline-none placeholder:text-gray-400 focus:border-slate-900"
                 />
               </div>
 
@@ -280,12 +296,12 @@ export default function ContactPage() {
                 href={whatsappLink}
                 target="_blank"
                 rel="noreferrer"
-                className="block w-full bg-green-600 text-white px-6 py-4 rounded-xl text-center font-semibold hover:opacity-90 transition"
+                className="block w-full rounded-xl bg-green-600 px-6 py-4 text-center font-semibold text-white transition hover:opacity-90"
               >
                 {t.sendWhatsapp}
               </a>
 
-              <p className="text-sm text-gray-500 text-center">{t.reply}</p>
+              <p className="text-center text-sm text-gray-500">{t.reply}</p>
             </div>
           </div>
         </div>
