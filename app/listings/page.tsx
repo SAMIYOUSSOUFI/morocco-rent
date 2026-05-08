@@ -3,7 +3,12 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { DEFAULT_LANG, Lang, getSavedLanguage, saveLanguage } from "@/lib/language";
+import {
+  DEFAULT_LANG,
+  Lang,
+  getSavedLanguage,
+  saveLanguage,
+} from "@/lib/language";
 import Footer from "@/components/Footer";
 
 type Property = {
@@ -149,7 +154,9 @@ function ListingsPageContent() {
   const [properties, setProperties] = useState<Property[]>([]);
 
   const [city, setCity] = useState(searchParams.get("city") || "");
-  const [university, setUniversity] = useState(searchParams.get("university") || "");
+  const [university, setUniversity] = useState(
+    searchParams.get("university") || ""
+  );
   const [sortBy, setSortBy] = useState("newest");
 
   useEffect(() => {
@@ -179,7 +186,9 @@ function ListingsPageContent() {
         query = query.ilike("university", `%${university.trim()}%`);
       }
 
-      const { data, error } = await query.order("created_at", { ascending: false });
+      const { data, error } = await query.order("created_at", {
+        ascending: false,
+      });
 
       if (error) {
         setProperties([]);
@@ -222,9 +231,12 @@ function ListingsPageContent() {
   };
 
   return (
-    <main dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#f8f6f2]">
+    <main
+      dir={isRTL ? "rtl" : "ltr"}
+      className="min-h-screen bg-[#f8f6f2] text-slate-900"
+    >
       <section className="bg-slate-900 text-white">
-        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
             <img
               src="/logo.png"
@@ -233,11 +245,11 @@ function ListingsPageContent() {
             />
           </div>
 
-          <div className="flex gap-3 items-center flex-wrap">
+          <div className="flex flex-wrap items-center gap-3">
             <select
               value={lang}
               onChange={(e) => setLang(e.target.value as Lang)}
-              className="bg-white text-black px-4 py-2 rounded-xl outline-none"
+              className="rounded-xl bg-white px-4 py-2 text-black outline-none"
             >
               <option value="darija">DAR</option>
               <option value="ar">AR</option>
@@ -248,14 +260,14 @@ function ListingsPageContent() {
 
             <a
               href="/"
-              className="border border-white px-5 py-2 rounded-xl hover:bg-white hover:text-black transition"
+              className="rounded-xl border border-white px-5 py-2 text-white transition hover:bg-white hover:text-black"
             >
               {t.home}
             </a>
 
             <a
               href="/contact"
-              className="border border-white px-5 py-2 rounded-xl hover:bg-white hover:text-black transition"
+              className="rounded-xl border border-white px-5 py-2 text-white transition hover:bg-white hover:text-black"
             >
               {t.contact}
             </a>
@@ -263,16 +275,18 @@ function ListingsPageContent() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-10">
+      <section className="mx-auto max-w-7xl px-6 py-10">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-start">{t.title}</h1>
-          <p className="text-gray-600 mt-2 text-start">{t.subtitle}</p>
+          <h1 className="text-start text-4xl font-bold text-slate-900">
+            {t.title}
+          </h1>
+          <p className="mt-2 text-start text-gray-600">{t.subtitle}</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow p-5 mb-8">
-          <div className="grid md:grid-cols-4 gap-4">
+        <div className="mb-8 rounded-2xl bg-white p-5 text-slate-900 shadow">
+          <div className="grid gap-4 md:grid-cols-4">
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">
+              <label className="mb-2 block text-start text-sm font-semibold text-slate-900">
                 {t.city}
               </label>
               <input
@@ -280,12 +294,12 @@ function ListingsPageContent() {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder={t.cityPlaceholder}
-                className="w-full border rounded-xl p-3 outline-none text-start"
+                className="w-full rounded-xl border border-gray-300 bg-white p-3 text-start text-slate-900 outline-none placeholder:text-gray-400"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">
+              <label className="mb-2 block text-start text-sm font-semibold text-slate-900">
                 {t.university}
               </label>
               <input
@@ -293,18 +307,18 @@ function ListingsPageContent() {
                 value={university}
                 onChange={(e) => setUniversity(e.target.value)}
                 placeholder={t.universityPlaceholder}
-                className="w-full border rounded-xl p-3 outline-none text-start"
+                className="w-full rounded-xl border border-gray-300 bg-white p-3 text-start text-slate-900 outline-none placeholder:text-gray-400"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">
+              <label className="mb-2 block text-start text-sm font-semibold text-slate-900">
                 {t.sort}
               </label>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none bg-white"
+                className="w-full rounded-xl border border-gray-300 bg-white p-3 text-slate-900 outline-none"
               >
                 <option value="newest">{t.newest}</option>
                 <option value="price-low-high">{t.priceLowHigh}</option>
@@ -315,13 +329,13 @@ function ListingsPageContent() {
             <div className="flex items-end gap-3">
               <button
                 onClick={() => window.location.reload()}
-                className="flex-1 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold"
+                className="flex-1 rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white"
               >
                 {t.search}
               </button>
               <button
                 onClick={handleReset}
-                className="flex-1 border border-gray-300 bg-white px-5 py-3 rounded-xl font-semibold"
+                className="flex-1 rounded-xl border border-gray-300 bg-white px-5 py-3 font-semibold text-slate-900"
               >
                 {t.reset}
               </button>
@@ -330,20 +344,20 @@ function ListingsPageContent() {
         </div>
 
         {loading ? (
-          <div className="bg-white rounded-2xl shadow p-8">
-            <p className="text-lg text-start">{t.loading}</p>
+          <div className="rounded-2xl bg-white p-8 text-slate-900 shadow">
+            <p className="text-start text-lg text-slate-700">{t.loading}</p>
           </div>
         ) : filteredProperties.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow p-8">
-            <p className="text-lg text-start">{t.noResults}</p>
+          <div className="rounded-2xl bg-white p-8 text-slate-900 shadow">
+            <p className="text-start text-lg text-slate-700">{t.noResults}</p>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {filteredProperties.map((property) => (
               <a
                 key={property.id}
                 href={`/property/${property.id}`}
-                className="bg-white rounded-2xl shadow overflow-hidden block transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
+                className="block overflow-hidden rounded-2xl bg-white text-slate-900 shadow transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
               >
                 <img
                   src={
@@ -352,33 +366,33 @@ function ListingsPageContent() {
                       : FALLBACK_IMAGE
                   }
                   alt={property.title}
-                  className="w-full h-64 object-cover"
+                  className="h-64 w-full object-cover"
                 />
 
-                <div className="p-5">
-                  <p className="text-sm text-slate-500 mb-1 text-start">
+                <div className="bg-white p-5 text-slate-900">
+                  <p className="mb-1 text-start text-sm text-slate-500">
                     {property.city}
                   </p>
 
-                  <h2 className="text-2xl font-semibold mb-2 text-start">
+                  <h2 className="mb-2 text-start text-2xl font-semibold text-slate-900">
                     {property.title}
                   </h2>
 
                   {property.university && (
-                    <p className="text-sm text-gray-600 mb-2 text-start">
+                    <p className="mb-2 text-start text-sm text-gray-600">
                       {t.near}: {property.university}
                     </p>
                   )}
 
-                  <p className="text-gray-500 mb-2 text-start">
+                  <p className="mb-2 text-start text-gray-600">
                     {property.details}
                   </p>
 
-                  <p className="text-2xl font-bold mb-4 text-start">
+                  <p className="mb-4 text-start text-2xl font-bold text-slate-900">
                     {property.price}
                   </p>
 
-                  <span className="inline-block bg-slate-900 text-white px-4 py-2 rounded-xl font-semibold">
+                  <span className="inline-block rounded-xl bg-slate-900 px-4 py-2 font-semibold text-white">
                     {t.view}
                   </span>
                 </div>
