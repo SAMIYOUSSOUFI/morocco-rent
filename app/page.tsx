@@ -30,7 +30,6 @@ const translations = {
     brand: "Maskan Student",
     home: "الرئيسية",
     listings: "الغرف",
-    host: "زيد إعلان",
     about: "علينا",
     contact: "تواصل معنا",
     admin: "دخول الأدمن",
@@ -40,8 +39,6 @@ const translations = {
     signup: "إنشاء حساب",
     logout: "خروج",
     account: "الحساب",
-    signedInAs: "داخل ب",
-    menu: "Menu",
     heroTitle: "لقى سكن الطلبة قريب للجامعة ديالك فالمغرب",
     heroText: "غرف، ستوديوهات وشقق مشتركة موجدين خصيصًا للطلبة.",
     city: "المدينة",
@@ -59,7 +56,6 @@ const translations = {
     brand: "Maskan Student",
     home: "الرئيسية",
     listings: "الغرف",
-    host: "أضف إعلانًا",
     about: "من نحن",
     contact: "تواصل معنا",
     admin: "دخول المشرف",
@@ -69,8 +65,6 @@ const translations = {
     signup: "إنشاء حساب",
     logout: "تسجيل الخروج",
     account: "الحساب",
-    signedInAs: "مسجل باسم",
-    menu: "القائمة",
     heroTitle: "اعثر على سكن طلابي قريب من جامعتك في المغرب",
     heroText: "غرف، شقق مشتركة، واستوديوهات مخصصة للطلاب.",
     city: "المدينة",
@@ -88,7 +82,6 @@ const translations = {
     brand: "Maskan Student",
     home: "Home",
     listings: "Rooms",
-    host: "Add Listing",
     about: "About",
     contact: "Contact",
     admin: "Admin Login",
@@ -98,8 +91,6 @@ const translations = {
     signup: "Sign up",
     logout: "Log out",
     account: "Account",
-    signedInAs: "Signed in as",
-    menu: "Menu",
     heroTitle: "Find student housing near your campus in Morocco",
     heroText: "Rooms, shared apartments and studios made for students.",
     city: "City",
@@ -117,7 +108,6 @@ const translations = {
     brand: "Maskan Student",
     home: "Accueil",
     listings: "Chambres",
-    host: "Ajouter une annonce",
     about: "À propos",
     contact: "Contact",
     admin: "Connexion admin",
@@ -127,8 +117,6 @@ const translations = {
     signup: "Créer un compte",
     logout: "Déconnexion",
     account: "Compte",
-    signedInAs: "Connecté avec",
-    menu: "Menu",
     heroTitle: "Trouvez un logement étudiant près de votre campus au Maroc",
     heroText: "Chambres, appartements partagés et studios pour étudiants.",
     city: "Ville",
@@ -146,7 +134,6 @@ const translations = {
     brand: "Maskan Student",
     home: "Inicio",
     listings: "Habitaciones",
-    host: "Agregar anuncio",
     about: "Sobre nosotros",
     contact: "Contacto",
     admin: "Login admin",
@@ -156,8 +143,6 @@ const translations = {
     signup: "Crear cuenta",
     logout: "Cerrar sesión",
     account: "Cuenta",
-    signedInAs: "Conectado como",
-    menu: "Menú",
     heroTitle: "Encuentra alojamiento estudiantil cerca de tu campus en Marruecos",
     heroText: "Habitaciones, pisos compartidos y estudios para estudiantes.",
     city: "Ciudad",
@@ -248,7 +233,7 @@ export default function Home() {
   };
 
   return (
-    <main dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-white">
+    <main dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-white text-slate-900">
       <style jsx global>{`
         @keyframes fadeDown {
           from {
@@ -544,16 +529,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-14">
-        <h3 className="animate-fade-up mb-6 text-start text-3xl font-bold md:mb-8 md:text-4xl">
+      <section className="mx-auto max-w-7xl bg-white px-4 py-10 text-slate-900 md:px-6 md:py-14">
+        <h3 className="animate-fade-up mb-6 text-start text-3xl font-bold text-slate-900 md:mb-8 md:text-4xl">
           {t.popular}
         </h3>
 
         {loadingFeatured ? (
-          <p className="text-start text-lg">{t.loadingFeatured}</p>
+          <p className="text-start text-lg text-slate-700">{t.loadingFeatured}</p>
         ) : featuredListings.length === 0 ? (
           <div className="animate-fade-up rounded-2xl bg-white p-8 shadow">
-            <p className="text-start text-lg">{t.noFeatured}</p>
+            <p className="text-start text-lg text-slate-700">{t.noFeatured}</p>
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-3">
@@ -561,7 +546,7 @@ export default function Home() {
               <a
                 key={property.id}
                 href={`/property/${property.id}`}
-                className="animate-card block overflow-hidden rounded-2xl bg-white shadow transition duration-300 hover:-translate-y-3 hover:shadow-2xl"
+                className="animate-card block overflow-hidden rounded-2xl bg-white text-slate-900 shadow transition duration-300 hover:-translate-y-3 hover:shadow-2xl"
                 style={{ animationDelay: `${index * 0.12}s` }}
               >
                 <div className="overflow-hidden">
@@ -576,12 +561,12 @@ export default function Home() {
                   />
                 </div>
 
-                <div className="p-5">
+                <div className="bg-white p-5 text-slate-900">
                   <p className="mb-1 text-start text-sm text-slate-500">
                     {property.city}
                   </p>
 
-                  <h4 className="mb-2 text-start text-xl font-semibold md:text-2xl">
+                  <h4 className="mb-2 text-start text-xl font-semibold text-slate-900 md:text-2xl">
                     {property.title}
                   </h4>
 
@@ -591,11 +576,13 @@ export default function Home() {
                     </p>
                   )}
 
-                  <p className="mb-2 text-start text-gray-500">
+                  <p className="mb-2 text-start text-gray-600">
                     {property.details}
                   </p>
 
-                  <p className="text-start text-2xl font-bold">{property.price}</p>
+                  <p className="text-start text-2xl font-bold text-slate-900">
+                    {property.price}
+                  </p>
                 </div>
               </a>
             ))}
