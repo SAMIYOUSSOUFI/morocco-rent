@@ -3,7 +3,12 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { DEFAULT_LANG, Lang, getSavedLanguage, saveLanguage } from "@/lib/language";
+import {
+  DEFAULT_LANG,
+  Lang,
+  getSavedLanguage,
+  saveLanguage,
+} from "@/lib/language";
 import {
   MOROCCO_STUDENT_CITIES,
   MOROCCO_STUDENT_UNIVERSITIES,
@@ -52,7 +57,8 @@ const translations = {
     emailPlaceholder: "owner@email.com",
     checkingAccess: "كيتأكد من الدخول...",
     hostOnlyTitle: "هاد الصفحة غير للهوست الموثقين",
-    hostOnlyText: "خاصك تصيفط طلب التحقق وتستنى الموافقة ديال الأدمن قبل ما تنشر إعلان.",
+    hostOnlyText:
+      "خاصك تصيفط طلب التحقق وتستنى الموافقة ديال الأدمن قبل ما تنشر إعلان.",
     becomeHost: "ولي هوست",
   },
   ar: {
@@ -97,7 +103,8 @@ const translations = {
     emailPlaceholder: "owner@email.com",
     checkingAccess: "جارٍ التحقق من الدخول...",
     hostOnlyTitle: "هذه الصفحة للمضيفين الموثقين فقط",
-    hostOnlyText: "يجب إرسال طلب التحقق وانتظار موافقة المشرف قبل نشر أي إعلان.",
+    hostOnlyText:
+      "يجب إرسال طلب التحقق وانتظار موافقة المشرف قبل نشر أي إعلان.",
     becomeHost: "كن مضيفًا",
   },
   en: {
@@ -142,7 +149,8 @@ const translations = {
     emailPlaceholder: "owner@email.com",
     checkingAccess: "Checking access...",
     hostOnlyTitle: "This page is for verified hosts only",
-    hostOnlyText: "You need to submit a host verification request and wait for admin approval before posting a listing.",
+    hostOnlyText:
+      "You need to submit a host verification request and wait for admin approval before posting a listing.",
     becomeHost: "Become a Host",
   },
   fr: {
@@ -150,7 +158,8 @@ const translations = {
     home: "Accueil",
     logout: "Déconnexion",
     heroTitle: "Ajouter une annonce de logement étudiant",
-    heroText: "Publiez une chambre, un studio ou un appartement partagé pour étudiants.",
+    heroText:
+      "Publiez une chambre, un studio ou un appartement partagé pour étudiants.",
     success: "Annonce publiée avec succès !",
     title: "Titre de l’annonce",
     city: "Ville",
@@ -178,7 +187,8 @@ const translations = {
     publish: "Publier l’annonce",
     publishing: "Publication...",
     saveDraft: "Enregistrer brouillon",
-    errorFill: "Veuillez remplir le titre, la ville, le prix mensuel et choisir une image.",
+    errorFill:
+      "Veuillez remplir le titre, la ville, le prix mensuel et choisir une image.",
     titlePlaceholder: "Chambre partagée près de la faculté",
     rentPlaceholder: "1400",
     capacityPlaceholder: "2",
@@ -187,7 +197,8 @@ const translations = {
     emailPlaceholder: "owner@email.com",
     checkingAccess: "Vérification de l’accès...",
     hostOnlyTitle: "Cette page est réservée aux hôtes vérifiés",
-    hostOnlyText: "Vous devez envoyer une demande de vérification et attendre l’approbation de l’admin avant de publier une annonce.",
+    hostOnlyText:
+      "Vous devez envoyer une demande de vérification et attendre l’approbation de l’admin avant de publier une annonce.",
     becomeHost: "Devenir hôte",
   },
   es: {
@@ -195,7 +206,8 @@ const translations = {
     home: "Inicio",
     logout: "Cerrar sesión",
     heroTitle: "Añadir un anuncio de alojamiento estudiantil",
-    heroText: "Publica una habitación, estudio o piso compartido para estudiantes.",
+    heroText:
+      "Publica una habitación, estudio o piso compartido para estudiantes.",
     success: "¡Anuncio publicado con éxito!",
     title: "Título del anuncio",
     city: "Ciudad",
@@ -223,7 +235,8 @@ const translations = {
     publish: "Publicar anuncio",
     publishing: "Publicando...",
     saveDraft: "Guardar borrador",
-    errorFill: "Completa el título, la ciudad, el precio mensual y elige una imagen.",
+    errorFill:
+      "Completa el título, la ciudad, el precio mensual y elige una imagen.",
     titlePlaceholder: "Habitación compartida cerca de la facultad",
     rentPlaceholder: "1400",
     capacityPlaceholder: "2",
@@ -232,7 +245,8 @@ const translations = {
     emailPlaceholder: "owner@email.com",
     checkingAccess: "Verificando acceso...",
     hostOnlyTitle: "Esta página es solo para hosts verificados",
-    hostOnlyText: "Debes enviar una solicitud de verificación y esperar la aprobación del admin antes de publicar un anuncio.",
+    hostOnlyText:
+      "Debes enviar una solicitud de verificación y esperar la aprobación del admin antes de publicar un anuncio.",
     becomeHost: "Ser anfitrión",
   },
 };
@@ -303,8 +317,7 @@ export default function HostPage() {
     };
 
     checkVerifiedHost();
-  }, [router]);
-
+  }, [router]);  
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
     setSelectedFile(file);
@@ -431,9 +444,11 @@ export default function HostPage() {
     return (
       <main
         dir={isRTL ? "rtl" : "ltr"}
-        className="min-h-screen bg-[#f8f6f2] flex items-center justify-center"
+        className="flex min-h-screen items-center justify-center bg-[#f8f6f2] text-slate-900"
       >
-        <h1 className="text-2xl font-bold">{t.checkingAccess}</h1>
+        <h1 className="text-2xl font-bold text-slate-900">
+          {t.checkingAccess}
+        </h1>
       </main>
     );
   }
@@ -442,21 +457,23 @@ export default function HostPage() {
     return (
       <main
         dir={isRTL ? "rtl" : "ltr"}
-        className="min-h-screen bg-[#f8f6f2] flex items-center justify-center px-6"
+        className="flex min-h-screen items-center justify-center bg-[#f8f6f2] px-6 text-slate-900"
       >
-        <div className="max-w-xl w-full bg-white rounded-2xl shadow p-8 text-center">
-          <h1 className="text-3xl font-bold mb-3">{t.hostOnlyTitle}</h1>
-          <p className="text-gray-600 mb-6">{t.hostOnlyText}</p>
+        <div className="w-full max-w-xl rounded-2xl bg-white p-8 text-center text-slate-900 shadow">
+          <h1 className="mb-3 text-3xl font-bold text-slate-900">
+            {t.hostOnlyTitle}
+          </h1>
+          <p className="mb-6 text-gray-600">{t.hostOnlyText}</p>
           <div className="flex justify-center gap-3">
             <a
               href="/become-host"
-              className="bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold"
+              className="rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white"
             >
               {t.becomeHost}
             </a>
             <a
               href="/"
-              className="border border-gray-300 bg-white px-6 py-3 rounded-xl font-semibold"
+              className="rounded-xl border border-gray-300 bg-white px-6 py-3 font-semibold text-slate-900"
             >
               {t.home}
             </a>
@@ -466,26 +483,34 @@ export default function HostPage() {
     );
   }
 
+  const inputClass =
+    "w-full rounded-xl border border-gray-300 bg-white p-3 text-start text-slate-900 outline-none placeholder:text-gray-400 focus:border-slate-900";
+
+  const labelClass =
+    "mb-2 block text-start text-sm font-semibold text-slate-900";
+
   return (
-    <main dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#f8f6f2]">
+    <main
+      dir={isRTL ? "rtl" : "ltr"}
+      className="min-h-screen bg-[#f8f6f2] text-slate-900"
+    >
       <section
         className="relative h-[40vh] bg-cover bg-center"
         style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1600&q=80')",
+          backgroundImage: "url('/moroccan-campus-bg.png')",
         }}
       >
         <div className="absolute inset-0 bg-black/50"></div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 py-8 text-white">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 py-8 text-white">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h1 className="text-3xl font-bold">{t.brand}</h1>
+            <h1 className="text-3xl font-bold text-white">{t.brand}</h1>
 
-            <div className="flex gap-3 items-center">
+            <div className="flex flex-wrap items-center gap-3">
               <select
                 value={lang}
                 onChange={(e) => setLang(e.target.value as Lang)}
-                className="bg-white text-black px-4 py-2 rounded-xl outline-none"
+                className="rounded-xl bg-white px-4 py-2 text-black outline-none"
               >
                 <option value="darija">DAR</option>
                 <option value="ar">AR</option>
@@ -496,13 +521,14 @@ export default function HostPage() {
 
               <a
                 href="/"
-                className="border border-white px-5 py-2 rounded-xl transition duration-300 hover:bg-white hover:text-black"
+                className="rounded-xl border border-white px-5 py-2 text-white transition duration-300 hover:bg-white hover:text-black"
               >
                 {t.home}
               </a>
+
               <button
                 onClick={handleLogout}
-                className="bg-slate-900 px-5 py-2 rounded-xl transition duration-300 hover:scale-105"
+                className="rounded-xl bg-slate-900 px-5 py-2 text-white transition duration-300 hover:scale-105"
               >
                 {t.logout}
               </button>
@@ -510,44 +536,46 @@ export default function HostPage() {
           </div>
 
           <div className="mt-16 max-w-3xl">
-            <h2 className="text-5xl font-bold mb-4 text-start">{t.heroTitle}</h2>
-            <p className="text-xl text-white/90 text-start">{t.heroText}</p>
+            <h2 className="mb-4 text-start text-4xl font-bold text-white md:text-5xl">
+              {t.heroTitle}
+            </h2>
+            <p className="text-start text-xl text-white">{t.heroText}</p>
           </div>
         </div>
       </section>
 
-      <section className="max-w-5xl mx-auto px-6 -mt-10 relative z-20 pb-14">
-        <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8">
+      <section className="relative z-20 mx-auto max-w-5xl px-6 pb-14 -mt-10">
+        <div className="rounded-2xl bg-white p-6 text-slate-900 shadow-2xl md:p-8">
           {published && (
-            <div className="mb-6 rounded-xl bg-green-100 text-green-800 px-4 py-3 font-medium text-start">
+            <div className="mb-6 rounded-xl bg-green-100 px-4 py-3 text-start font-medium text-green-800">
               {t.success}
             </div>
           )}
 
           {errorMessage && (
-            <div className="mb-6 rounded-xl bg-red-100 text-red-700 px-4 py-3 font-medium text-start">
+            <div className="mb-6 rounded-xl bg-red-100 px-4 py-3 text-start font-medium text-red-700">
               Error: {errorMessage}
             </div>
           )}
 
-          <div className="grid md:grid-cols-2 gap-5">
+          <div className="grid gap-5 md:grid-cols-2">
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">{t.title}</label>
+              <label className={labelClass}>{t.title}</label>
               <input
                 type="text"
                 placeholder={t.titlePlaceholder}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none text-start"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">{t.city}</label>
+              <label className={labelClass}>{t.city}</label>
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none text-start bg-white"
+                className={inputClass}
               >
                 <option value="">{t.chooseCity}</option>
                 {MOROCCO_STUDENT_CITIES.map((cityName) => (
@@ -559,11 +587,11 @@ export default function HostPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">{t.university}</label>
+              <label className={labelClass}>{t.university}</label>
               <select
                 value={university}
                 onChange={(e) => setUniversity(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none text-start bg-white"
+                className={inputClass}
               >
                 <option value="">{t.chooseUniversity}</option>
                 {MOROCCO_STUDENT_UNIVERSITIES.map((universityName) => (
@@ -575,11 +603,11 @@ export default function HostPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">{t.roomType}</label>
+              <label className={labelClass}>{t.roomType}</label>
               <select
                 value={roomType}
                 onChange={(e) => setRoomType(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none text-start"
+                className={inputClass}
               >
                 <option value="">{t.chooseType}</option>
                 <option value="Room">{t.room}</option>
@@ -589,33 +617,33 @@ export default function HostPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">{t.monthlyRent}</label>
+              <label className={labelClass}>{t.monthlyRent}</label>
               <input
                 type="number"
                 placeholder={t.rentPlaceholder}
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none text-start"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">{t.capacity}</label>
+              <label className={labelClass}>{t.capacity}</label>
               <input
                 type="number"
                 placeholder={t.capacityPlaceholder}
                 value={guests}
                 onChange={(e) => setGuests(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none text-start"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">{t.studentPreference}</label>
+              <label className={labelClass}>{t.studentPreference}</label>
               <select
                 value={genderPreference}
                 onChange={(e) => setGenderPreference(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none text-start"
+                className={inputClass}
               >
                 <option value="">{t.choosePreference}</option>
                 <option value="For female students">{t.female}</option>
@@ -623,8 +651,8 @@ export default function HostPage() {
               </select>
             </div>
 
-            <div className="flex items-center gap-6 pt-8">
-              <label className="flex items-center gap-2">
+            <div className="flex items-center gap-6 pt-8 text-slate-900">
+              <label className="flex items-center gap-2 text-slate-900">
                 <input
                   type="checkbox"
                   checked={billsIncluded}
@@ -633,7 +661,7 @@ export default function HostPage() {
                 <span>{t.billsIncluded}</span>
               </label>
 
-              <label className="flex items-center gap-2">
+              <label className="flex items-center gap-2 text-slate-900">
                 <input
                   type="checkbox"
                   checked={furnished}
@@ -644,12 +672,12 @@ export default function HostPage() {
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-sm font-semibold mb-2 text-start">{t.uploadImage}</label>
+              <label className={labelClass}>{t.uploadImage}</label>
               <input
                 type="file"
                 accept="image/*"
                 onChange={handleFileChange}
-                className="w-full border rounded-xl p-3 outline-none"
+                className="w-full rounded-xl border border-gray-300 bg-white p-3 text-slate-900 outline-none"
               />
             </div>
 
@@ -658,65 +686,68 @@ export default function HostPage() {
                 <img
                   src={imagePreview}
                   alt="Preview"
-                  className="w-full max-w-md h-64 object-cover rounded-2xl shadow"
+                  className="h-64 w-full max-w-md rounded-2xl object-cover shadow"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">{t.features}</label>
+              <label className={labelClass}>{t.features}</label>
               <input
                 type="text"
                 placeholder={t.featuresPlaceholder}
                 value={amenities}
                 onChange={(e) => setAmenities(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none text-start"
+                className={inputClass}
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-sm font-semibold mb-2 text-start">{t.description}</label>
+              <label className={labelClass}>{t.description}</label>
               <textarea
                 placeholder={t.descriptionPlaceholder}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none h-36 resize-none text-start"
+                className="h-36 w-full resize-none rounded-xl border border-gray-300 bg-white p-3 text-start text-slate-900 outline-none placeholder:text-gray-400 focus:border-slate-900"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">{t.phone}</label>
+              <label className={labelClass}>{t.phone}</label>
               <input
                 type="tel"
                 placeholder="+212..."
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none text-start"
+                className={inputClass}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold mb-2 text-start">{t.email}</label>
+              <label className={labelClass}>{t.email}</label>
               <input
                 type="email"
                 placeholder={t.emailPlaceholder}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full border rounded-xl p-3 outline-none text-start"
+                className={inputClass}
               />
             </div>
           </div>
 
-          <div className="mt-6 flex gap-4">
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row">
             <button
               onClick={handlePublish}
               disabled={loading}
-              className="bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold disabled:opacity-60"
+              className="rounded-xl bg-slate-900 px-6 py-3 font-semibold text-white disabled:opacity-60"
             >
               {loading ? t.publishing : t.publish}
             </button>
 
-            <button className="border border-gray-300 bg-white px-6 py-3 rounded-xl font-semibold">
+            <button
+              type="button"
+              className="rounded-xl border border-gray-300 bg-white px-6 py-3 font-semibold text-slate-900"
+            >
               {t.saveDraft}
             </button>
           </div>
