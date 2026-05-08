@@ -9,10 +9,11 @@ export default function BecomeHostPage() {
 
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+
   const [message, setMessage] = useState("");
-  const [messageType, setMessageType] = useState<"success" | "error" | "info">(
-    "info"
-  );
+  const [messageType, setMessageType] = useState<
+    "success" | "error" | "info"
+  >("info");
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -30,16 +31,11 @@ export default function BecomeHostPage() {
         return;
       }
 
-      const { data: profile, error } = await supabase
+      const { data: profile } = await supabase
         .from("profiles")
         .select("full_name, phone, host_status, is_host, role")
         .eq("id", user.id)
         .single();
-
-      if (error) {
-        setLoading(false);
-        return;
-      }
 
       if (profile?.full_name) setFullName(profile.full_name);
       if (profile?.phone) setPhone(profile.phone);
@@ -50,32 +46,11 @@ export default function BecomeHostPage() {
         profile?.role === "host"
       ) {
         setMessageType("success");
-        setMessage("Your host account is already verified. Redirecting...");
-        setLoading(false);
+        setMessage("Your host account is already verified.");
 
         setTimeout(() => {
           router.push("/host");
         }, 1500);
-
-        return;
-      }
-
-      const { data: request } = await supabase
-        .from("host_requests")
-        .select("status")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-
-      if (request?.status === "pending") {
-        setMessageType("info");
-        setMessage("Your request is pending. Please wait for admin approval.");
-      }
-
-      if (request?.status === "rejected") {
-        setMessageType("error");
-        setMessage("Your previous request was rejected. You can submit again.");
       }
 
       setLoading(false);
@@ -89,7 +64,7 @@ export default function BecomeHostPage() {
 
     if (!fullName || !phone || !city || !address) {
       setMessageType("error");
-      setMessage("Please fill all required fields.");
+      setMessage("Please fill all fields.");
       return;
     }
 
@@ -112,9 +87,6 @@ export default function BecomeHostPage() {
       city,
       address,
       document_type: "Not required",
-      document_number: null,
-      document_url: null,
-      selfie_url: null,
       status: "pending",
     });
 
@@ -126,41 +98,46 @@ export default function BecomeHostPage() {
     }
 
     setMessageType("success");
-    setMessage("Your request has been submitted. Wait for admin approval.");
+    setMessage("Request submitted successfully.");
+
     setSubmitting(false);
   };
 
   if (loading) {
     return (
       <main className="min-h-screen bg-[#f8f6f2] flex items-center justify-center">
-        <h1 className="text-2xl font-bold">Loading...</h1>
+        <h1 className="text-3xl font-bold text-slate-900">
+          Loading...
+        </h1>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f6f2] px-6 py-12">
+    <main className="min-h-screen bg-[#f8f6f2] px-6 py-12 text-slate-900">
       <div className="max-w-3xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold">Become a Host</h1>
-          <p className="text-gray-600 mt-3">
-            Submit your information so we can review your request and activate
-            your host account.
+          <h1 className="text-4xl font-bold text-slate-900">
+            Become a Host
+          </h1>
+
+          <p className="text-gray-700 mt-3 text-lg">
+            Submit your information to become a verified host on Maskan Student.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl shadow p-8 space-y-6"
+          className="bg-white rounded-2xl shadow-xl border border-gray-200 p-8 space-y-6"
         >
           {message && (
             <div
               className={`rounded-xl px-4 py-3 font-medium ${
                 messageType === "success"
-                  ? "bg-green-100 text-green-700"
+                  ? "bg-green-100 text-green-800"
                   : messageType === "error"
-                  ? "bg-red-100 text-red-700"
-                  : "bg-blue-100 text-blue-700"
+                  ? "bg-red-100 text-red-800"
+                  : "bg-blue-100 text-blue-800"
               }`}
             >
               {message}
@@ -169,32 +146,43 @@ export default function BecomeHostPage() {
 
           <div className="grid md:grid-cols-2 gap-5">
             <div>
-              <label className="block font-semibold mb-2">Full name</label>
+              <label className="block font-semibold mb-2 text-slate-900">
+                Full name
+              </label>
+
               <input
+                type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Your full name"
-                className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-slate-900"
+                className="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white text-slate-900 placeholder:text-gray-500 outline-none focus:border-slate-900"
               />
             </div>
 
             <div>
-              <label className="block font-semibold mb-2">Phone number</label>
+              <label className="block font-semibold mb-2 text-slate-900">
+                Phone number
+              </label>
+
               <input
+                type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="06..."
-                className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-slate-900"
+                placeholder="06XXXXXXXX"
+                className="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white text-slate-900 placeholder:text-gray-500 outline-none focus:border-slate-900"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-semibold mb-2">City</label>
+            <label className="block font-semibold mb-2 text-slate-900">
+              City
+            </label>
+
             <select
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-slate-900"
+              className="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white text-slate-900 outline-none focus:border-slate-900"
             >
               <option value="">Choose city</option>
               <option value="Tetouan">Tetouan</option>
@@ -211,21 +199,24 @@ export default function BecomeHostPage() {
           </div>
 
           <div>
-            <label className="block font-semibold mb-2">Address</label>
+            <label className="block font-semibold mb-2 text-slate-900">
+              Address
+            </label>
+
             <textarea
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Street, area, city..."
               rows={4}
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-slate-900 resize-none"
+              className="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white text-slate-900 placeholder:text-gray-500 outline-none resize-none focus:border-slate-900"
             />
           </div>
 
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-4 pt-2">
             <button
               type="submit"
               disabled={submitting}
-              className="bg-slate-950 text-white px-6 py-3 rounded-xl font-semibold disabled:opacity-50"
+              className="bg-slate-950 hover:bg-slate-800 text-white px-6 py-3 rounded-xl font-semibold transition disabled:opacity-50"
             >
               {submitting ? "Submitting..." : "Submit request"}
             </button>
@@ -233,7 +224,7 @@ export default function BecomeHostPage() {
             <button
               type="button"
               onClick={() => router.push("/")}
-              className="border border-gray-300 bg-white px-6 py-3 rounded-xl font-semibold"
+              className="border border-gray-300 bg-white text-slate-900 px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition"
             >
               Cancel
             </button>
