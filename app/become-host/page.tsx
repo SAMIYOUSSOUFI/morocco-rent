@@ -81,13 +81,16 @@ export default function BecomeHostPage() {
     }
 
     const { error } = await supabase.from("host_requests").insert({
-      user_id: user.id,
-      full_name: fullName,
-      phone,
-      city,
-      address,
-      document_type: "Not required",
-      status: "pending",
+  user_id: user.id,
+  full_name: fullName,
+  phone,
+  city,
+  address,
+  document_type: "Not required",
+  document_number: "Not required",
+  document_url: "Not required",
+  selfie_url: "Not required",
+  status: "pending",
     });
 
     if (error) {
