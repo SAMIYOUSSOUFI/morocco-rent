@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
@@ -11,6 +11,37 @@ export default function UpdatePasswordPage() {
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true);
+
+  useEffect(() => {
+    const setupResetSession = async () => {
+      setErrorMessage("");
+
+      const hash = window.location.hash;
+
+      if (hash) {
+        const params = new URLSearchParams(hash.substring(1));
+
+        const access_token = params.get("access_token");
+        const refresh_token = params.get("refresh_token");
+
+        if (access_token && refresh_token) {
+          const { error } = await supabase.auth.setSession({
+            access_token,
+            refresh_token,
+          });
+
+          if (error) {
+            setErrorMessage(error.message);
+          }
+        }
+      }
+
+      setCheckingSession(false);
+    };
+
+    setupResetSession();
+  }, []);
 
   const handleUpdatePassword = async (
     e: React.FormEvent<HTMLFormElement>
@@ -32,9 +63,10 @@ export default function UpdatePasswordPage() {
       return;
     }
 
-    setMessage("Password updated successfully.");
+    setMessage("Password updated successfully. Redirecting to login...");
 
-    setTimeout(() => {
+    setTimeout(async () => {
+      await supabase.auth.signOut();
       router.push("/login");
     }, 1500);
   };
@@ -71,6 +103,23 @@ export default function UpdatePasswordPage() {
           </div>
 
           <div className="p-6 md:p-10">
+            <div className="mb-8 flex items-center justify-between md:hidden">
+              <a href="/">
+                <img
+                  src="/logo.png"
+                  alt="Maskan Student Logo"
+                  className="h-14 w-auto"
+                />
+              </a>
+
+              <a
+                href="/"
+                className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-900"
+              >
+                Home
+              </a>
+            </div>
+
             <div className="mb-8">
               <h1 className="text-4xl font-bold text-slate-900">
                 Update password
@@ -80,6 +129,12 @@ export default function UpdatePasswordPage() {
                 Enter your new password below.
               </p>
             </div>
+
+            {checkingSession && (
+              <div className="mb-5 rounded-xl bg-blue-100 px-4 py-3 font-medium text-blue-800">
+                Checking reset session...
+              </div>
+            )}
 
             {message && (
               <div className="mb-5 rounded-xl bg-green-100 px-4 py-3 font-medium text-green-800">
@@ -93,10 +148,7 @@ export default function UpdatePasswordPage() {
               </div>
             )}
 
-            <form
-              onSubmit={handleUpdatePassword}
-              className="space-y-5"
-            >
+            <form onSubmit={handleUpdatePassword} className="space-y-5">
               <div>
                 <label className="mb-2 block text-sm font-semibold text-slate-900">
                   New password
@@ -109,17 +161,28 @@ export default function UpdatePasswordPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full rounded-xl border border-gray-300 bg-white p-4 text-slate-900 outline-none placeholder:text-gray-400 focus:border-slate-900"
                   required
+                  minLength={6}
                 />
               </div>
 
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || checkingSession}
                 className="w-full rounded-xl bg-slate-900 py-4 font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
               >
                 {loading ? "Updating..." : "Update password"}
               </button>
             </form>
+
+            <p className="mt-6 text-center text-sm text-gray-600">
+              Remember your password?{" "}
+              <a
+                href="/login"
+                className="font-semibold text-slate-900 underline"
+              >
+                Log in
+              </a>
+            </p>
           </div>
         </div>
       </div>
