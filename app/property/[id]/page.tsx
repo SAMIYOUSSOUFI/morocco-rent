@@ -3,7 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { DEFAULT_LANG, Lang, getSavedLanguage, saveLanguage } from "@/lib/language";
+import {
+  DEFAULT_LANG,
+  Lang,
+  getSavedLanguage,
+  saveLanguage,
+} from "@/lib/language";
 
 type Property = {
   id: number;
@@ -163,7 +168,8 @@ const translations = {
     emailOwner: "Envoyer un email",
     whatsappOwner: "Contacter sur WhatsApp",
     noContact: "Aucun email ou WhatsApp disponible pour cette annonce",
-    whatsappText: "Bonjour, je voudrais demander des informations sur ce logement étudiant :",
+    whatsappText:
+      "Bonjour, je voudrais demander des informations sur ce logement étudiant :",
     loginRequired: "Vous devez vous connecter pour envoyer une demande",
   },
   es: {
@@ -198,7 +204,8 @@ const translations = {
     emailOwner: "Enviar email",
     whatsappOwner: "Hablar por WhatsApp",
     noContact: "No hay email ni WhatsApp para este anuncio",
-    whatsappText: "Hola, me gustaría preguntar sobre este alojamiento estudiantil:",
+    whatsappText:
+      "Hola, me gustaría preguntar sobre este alojamiento estudiantil:",
     loginRequired: "Debes iniciar sesión para enviar una solicitud",
   },
 };
@@ -271,16 +278,24 @@ export default function PropertyDetailsPage() {
 
   const whatsappHref = useMemo(() => {
     if (!ownerPhone || !property) return "";
+
     const cleanPhone = ownerPhone.replace(/[^\d+]/g, "");
     const text = `${t.whatsappText}\n${property.title}\n${t.city}: ${property.city}`;
-    return `https://wa.me/${cleanPhone.replace("+", "")}?text=${encodeURIComponent(text)}`;
+
+    return `https://wa.me/${cleanPhone.replace("+", "")}?text=${encodeURIComponent(
+      text
+    )}`;
   }, [ownerPhone, property, t.whatsappText, t.city]);
 
   const emailHref = useMemo(() => {
     if (!ownerEmail || !property) return "";
+
     const subject = `${t.listing}: ${property.title}`;
     const body = `${t.whatsappText}\n${property.title}\n${t.city}: ${property.city}`;
-    return `mailto:${ownerEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    return `mailto:${ownerEmail}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
   }, [ownerEmail, property, t.listing, t.whatsappText, t.city]);
 
   const handleConfirmBooking = async () => {
@@ -320,13 +335,16 @@ export default function PropertyDetailsPage() {
     setConfirmed(true);
   };
 
+  const inputClass =
+    "w-full rounded-xl border border-gray-300 bg-white p-3 text-start text-slate-900 outline-none placeholder:text-gray-400 focus:border-slate-900";
+
   if (loading) {
     return (
       <main
         dir={isRTL ? "rtl" : "ltr"}
-        className="min-h-screen bg-[#f8f6f2] flex items-center justify-center"
+        className="flex min-h-screen items-center justify-center bg-[#f8f6f2] text-slate-900"
       >
-        <h1 className="text-2xl font-bold">{t.loading}</h1>
+        <h1 className="text-2xl font-bold text-slate-900">{t.loading}</h1>
       </main>
     );
   }
@@ -335,20 +353,23 @@ export default function PropertyDetailsPage() {
     return (
       <main
         dir={isRTL ? "rtl" : "ltr"}
-        className="min-h-screen bg-[#f8f6f2] flex items-center justify-center"
+        className="flex min-h-screen items-center justify-center bg-[#f8f6f2] text-slate-900"
       >
-        <h1 className="text-2xl font-bold">{t.notFound}</h1>
+        <h1 className="text-2xl font-bold text-slate-900">{t.notFound}</h1>
       </main>
     );
   }
 
   return (
-    <main dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#f8f6f2]">
-      <section className="max-w-7xl mx-auto px-6 py-10">
-        <div className="flex justify-between items-center mb-6">
+    <main
+      dir={isRTL ? "rtl" : "ltr"}
+      className="min-h-screen bg-[#f8f6f2] text-slate-900"
+    >
+      <section className="mx-auto max-w-7xl px-6 py-10">
+        <div className="mb-6 flex items-center justify-between gap-4">
           <a
             href="/listings"
-            className="text-blue-600 underline underline-offset-4 transition duration-300 hover:opacity-70"
+            className="font-semibold text-slate-900 underline underline-offset-4 transition duration-300 hover:opacity-70"
           >
             ← {t.back}
           </a>
@@ -356,7 +377,7 @@ export default function PropertyDetailsPage() {
           <select
             value={lang}
             onChange={(e) => setLang(e.target.value as Lang)}
-            className="bg-white text-black px-4 py-2 rounded-xl outline-none border"
+            className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-black outline-none"
           >
             <option value="darija">DAR</option>
             <option value="ar">AR</option>
@@ -366,9 +387,9 @@ export default function PropertyDetailsPage() {
           </select>
         </div>
 
-        <div className="mt-6 grid lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 bg-white rounded-2xl shadow p-6">
-            <div className="overflow-hidden rounded-2xl mb-6">
+        <div className="mt-6 grid gap-8 lg:grid-cols-3">
+          <div className="rounded-2xl bg-white p-6 text-slate-900 shadow lg:col-span-2">
+            <div className="mb-6 overflow-hidden rounded-2xl">
               <img
                 src={
                   property.image && property.image.trim() !== ""
@@ -376,61 +397,92 @@ export default function PropertyDetailsPage() {
                     : FALLBACK_IMAGE
                 }
                 alt={property.title}
-                className="w-full h-[420px] object-cover"
+                className="h-[420px] w-full object-cover"
               />
             </div>
 
-            <p className="text-sm uppercase tracking-wide text-slate-500 mb-2 text-start">
+            <p className="mb-2 text-start text-sm uppercase tracking-wide text-slate-500">
               {t.studentHousing} · {property.city}
             </p>
 
-            <h1 className="text-4xl font-bold mb-2 text-start">{property.title}</h1>
-            <p className="text-gray-600 mb-4 text-start">{property.details}</p>
-            <p className="text-3xl font-bold mb-6 text-start">{property.price}</p>
+            <h1 className="mb-2 text-start text-4xl font-bold text-slate-900">
+              {property.title}
+            </h1>
 
-            <div className="grid md:grid-cols-2 gap-4 mb-8">
-              <div className="bg-slate-50 rounded-xl p-4">
-                <p className="text-sm text-gray-500 mb-1 text-start">{t.university}</p>
-                <p className="font-semibold text-start">{property.university || "-"}</p>
+            <p className="mb-4 text-start text-gray-600">{property.details}</p>
+
+            <p className="mb-6 text-start text-3xl font-bold text-slate-900">
+              {property.price}
+            </p>
+
+            <div className="mb-8 grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl bg-slate-50 p-4 text-slate-900">
+                <p className="mb-1 text-start text-sm text-gray-500">
+                  {t.university}
+                </p>
+                <p className="text-start font-semibold text-slate-900">
+                  {property.university || "-"}
+                </p>
               </div>
 
-              <div className="bg-slate-50 rounded-xl p-4">
-                <p className="text-sm text-gray-500 mb-1 text-start">{t.roomType}</p>
-                <p className="font-semibold text-start">{property.room_type || "-"}</p>
+              <div className="rounded-xl bg-slate-50 p-4 text-slate-900">
+                <p className="mb-1 text-start text-sm text-gray-500">
+                  {t.roomType}
+                </p>
+                <p className="text-start font-semibold text-slate-900">
+                  {property.room_type || "-"}
+                </p>
               </div>
 
-              <div className="bg-slate-50 rounded-xl p-4">
-                <p className="text-sm text-gray-500 mb-1 text-start">{t.preference}</p>
-                <p className="font-semibold text-start">{property.gender_preference || "-"}</p>
+              <div className="rounded-xl bg-slate-50 p-4 text-slate-900">
+                <p className="mb-1 text-start text-sm text-gray-500">
+                  {t.preference}
+                </p>
+                <p className="text-start font-semibold text-slate-900">
+                  {property.gender_preference || "-"}
+                </p>
               </div>
 
-              <div className="bg-slate-50 rounded-xl p-4">
-                <p className="text-sm text-gray-500 mb-1 text-start">{t.furnished}</p>
-                <p className="font-semibold text-start">{property.furnished ? t.yes : t.no}</p>
+              <div className="rounded-xl bg-slate-50 p-4 text-slate-900">
+                <p className="mb-1 text-start text-sm text-gray-500">
+                  {t.furnished}
+                </p>
+                <p className="text-start font-semibold text-slate-900">
+                  {property.furnished ? t.yes : t.no}
+                </p>
               </div>
 
-              <div className="bg-slate-50 rounded-xl p-4 md:col-span-2">
-                <p className="text-sm text-gray-500 mb-1 text-start">{t.bills}</p>
-                <p className="font-semibold text-start">
+              <div className="rounded-xl bg-slate-50 p-4 text-slate-900 md:col-span-2">
+                <p className="mb-1 text-start text-sm text-gray-500">
+                  {t.bills}
+                </p>
+                <p className="text-start font-semibold text-slate-900">
                   {property.bills_included ? t.yes : t.no}
                 </p>
               </div>
             </div>
 
-            <h2 className="text-2xl font-bold mb-3 text-start">{t.about}</h2>
-            <p className="text-gray-700 leading-8 text-lg text-start">{property.description}</p>
+            <h2 className="mb-3 text-start text-2xl font-bold text-slate-900">
+              {t.about}
+            </h2>
+
+            <p className="text-start text-lg leading-8 text-gray-700">
+              {property.description || "-"}
+            </p>
           </div>
 
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl shadow p-6">
-              <h2 className="text-2xl font-bold mb-4 text-start">{t.contactOwner}</h2>
+            <div className="rounded-2xl bg-white p-6 text-slate-900 shadow">
+              <h2 className="mb-4 text-start text-2xl font-bold text-slate-900">
+                {t.contactOwner}
+              </h2>
 
               {ownerEmail || ownerPhone ? (
                 <div className="flex flex-col gap-3">
                   {ownerEmail && (
                     <a
                       href={emailHref}
-                      className="w-full bg-slate-900 text-white px-6 py-4 rounded-xl font-semibold text-center"
+                      className="w-full rounded-xl bg-slate-900 px-6 py-4 text-center font-semibold text-white"
                     >
                       {t.emailOwner}
                     </a>
@@ -441,35 +493,38 @@ export default function PropertyDetailsPage() {
                       href={whatsappHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-full bg-green-600 text-white px-6 py-4 rounded-xl font-semibold text-center"
+                      className="w-full rounded-xl bg-green-600 px-6 py-4 text-center font-semibold text-white"
                     >
                       {t.whatsappOwner}
                     </a>
                   )}
                 </div>
               ) : (
-                <p className="text-gray-600 text-start">{t.noContact}</p>
+                <p className="text-start text-gray-600">{t.noContact}</p>
               )}
             </div>
 
-            <div className="bg-white rounded-2xl shadow p-6 h-fit">
-              <h2 className="text-2xl font-bold mb-1 text-start">{t.request}</h2>
-              <p className="text-gray-500 mb-6 text-start">{t.requestText}</p>
+            <div className="h-fit rounded-2xl bg-white p-6 text-slate-900 shadow">
+              <h2 className="mb-1 text-start text-2xl font-bold text-slate-900">
+                {t.request}
+              </h2>
+
+              <p className="mb-6 text-start text-gray-500">{t.requestText}</p>
 
               {!currentUser && (
-                <div className="mb-4 rounded-xl bg-yellow-100 text-yellow-800 px-4 py-3 font-medium text-start">
+                <div className="mb-4 rounded-xl bg-yellow-100 px-4 py-3 text-start font-medium text-yellow-800">
                   {t.loginRequired}
                 </div>
               )}
 
               {confirmed && (
-                <div className="mb-4 rounded-xl bg-green-100 text-green-800 px-4 py-3 font-medium text-start">
+                <div className="mb-4 rounded-xl bg-green-100 px-4 py-3 text-start font-medium text-green-800">
                   {t.success}
                 </div>
               )}
 
               {errorMessage && (
-                <div className="mb-4 rounded-xl bg-red-100 text-red-700 px-4 py-3 font-medium text-start">
+                <div className="mb-4 rounded-xl bg-red-100 px-4 py-3 text-start font-medium text-red-700">
                   Error: {errorMessage}
                 </div>
               )}
@@ -480,21 +535,23 @@ export default function PropertyDetailsPage() {
                   placeholder={t.fullName}
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full border rounded-xl p-3 outline-none text-start"
+                  className={inputClass}
                 />
+
                 <input
                   type="tel"
                   placeholder={t.phone}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full border rounded-xl p-3 outline-none text-start"
+                  className={inputClass}
                 />
+
                 <input
                   type="email"
                   placeholder={t.email}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full border rounded-xl p-3 outline-none text-start"
+                  className={inputClass}
                 />
 
                 <div className="grid grid-cols-2 gap-4">
@@ -502,13 +559,14 @@ export default function PropertyDetailsPage() {
                     type="date"
                     value={checkIn}
                     onChange={(e) => setCheckIn(e.target.value)}
-                    className="w-full border rounded-xl p-3 outline-none text-start"
+                    className={inputClass}
                   />
+
                   <input
                     type="date"
                     value={checkOut}
                     onChange={(e) => setCheckOut(e.target.value)}
-                    className="w-full border rounded-xl p-3 outline-none text-start"
+                    className={inputClass}
                   />
                 </div>
 
@@ -517,20 +575,20 @@ export default function PropertyDetailsPage() {
                   placeholder={t.students}
                   value={guests}
                   onChange={(e) => setGuests(e.target.value)}
-                  className="w-full border rounded-xl p-3 outline-none text-start"
+                  className={inputClass}
                 />
 
                 <textarea
                   placeholder={t.message}
                   value={request}
                   onChange={(e) => setRequest(e.target.value)}
-                  className="w-full border rounded-xl p-3 outline-none h-28 resize-none text-start"
+                  className="h-28 w-full resize-none rounded-xl border border-gray-300 bg-white p-3 text-start text-slate-900 outline-none placeholder:text-gray-400 focus:border-slate-900"
                 />
 
                 <button
                   onClick={handleConfirmBooking}
                   disabled={bookingLoading}
-                  className="w-full bg-slate-900 text-white px-6 py-4 rounded-xl font-semibold disabled:opacity-60"
+                  className="w-full rounded-xl bg-slate-900 px-6 py-4 font-semibold text-white disabled:opacity-60"
                 >
                   {bookingLoading ? t.sending : t.send}
                 </button>
@@ -538,21 +596,88 @@ export default function PropertyDetailsPage() {
             </div>
 
             {confirmed && (
-              <div className="bg-white rounded-2xl shadow p-6">
-                <h3 className="text-2xl font-bold mb-4 text-start">{t.summary}</h3>
+              <div className="rounded-2xl bg-white p-6 text-slate-900 shadow">
+                <h3 className="mb-4 text-start text-2xl font-bold text-slate-900">
+                  {t.summary}
+                </h3>
 
                 <div className="space-y-3 text-gray-700">
-                  <p className="text-start"><span className="font-semibold">{t.listing}:</span> {property.title}</p>
-                  <p className="text-start"><span className="font-semibold">{t.city}:</span> {property.city}</p>
-                  <p className="text-start"><span className="font-semibold">{t.university}:</span> {property.university || "-"}</p>
-                  <p className="text-start"><span className="font-semibold">{t.roomType}:</span> {property.room_type || "-"}</p>
-                  <p className="text-start"><span className="font-semibold">{t.fullName}:</span> {fullName || "-"}</p>
-                  <p className="text-start"><span className="font-semibold">{t.phone}:</span> {phone || "-"}</p>
-                  <p className="text-start"><span className="font-semibold">{t.email}:</span> {email || "-"}</p>
-                  <p className="text-start"><span className="font-semibold">{t.moveIn}:</span> {checkIn || "-"}</p>
-                  <p className="text-start"><span className="font-semibold">{t.moveOut}:</span> {checkOut || "-"}</p>
-                  <p className="text-start"><span className="font-semibold">{t.students}:</span> {guests || "-"}</p>
-                  <p className="text-start"><span className="font-semibold">{t.message}:</span> {request || "-"}</p>
+                  <p className="text-start">
+                    <span className="font-semibold text-slate-900">
+                      {t.listing}:
+                    </span>{" "}
+                    {property.title}
+                  </p>
+
+                  <p className="text-start">
+                    <span className="font-semibold text-slate-900">
+                      {t.city}:
+                    </span>{" "}
+                    {property.city}
+                  </p>
+
+                  <p className="text-start">
+                    <span className="font-semibold text-slate-900">
+                      {t.university}:
+                    </span>{" "}
+                    {property.university || "-"}
+                  </p>
+
+                  <p className="text-start">
+                    <span className="font-semibold text-slate-900">
+                      {t.roomType}:
+                    </span>{" "}
+                    {property.room_type || "-"}
+                  </p>
+
+                  <p className="text-start">
+                    <span className="font-semibold text-slate-900">
+                      {t.fullName}:
+                    </span>{" "}
+                    {fullName || "-"}
+                  </p>
+
+                  <p className="text-start">
+                    <span className="font-semibold text-slate-900">
+                      {t.phone}:
+                    </span>{" "}
+                    {phone || "-"}
+                  </p>
+
+                  <p className="text-start">
+                    <span className="font-semibold text-slate-900">
+                      {t.email}:
+                    </span>{" "}
+                    {email || "-"}
+                  </p>
+
+                  <p className="text-start">
+                    <span className="font-semibold text-slate-900">
+                      {t.moveIn}:
+                    </span>{" "}
+                    {checkIn || "-"}
+                  </p>
+
+                  <p className="text-start">
+                    <span className="font-semibold text-slate-900">
+                      {t.moveOut}:
+                    </span>{" "}
+                    {checkOut || "-"}
+                  </p>
+
+                  <p className="text-start">
+                    <span className="font-semibold text-slate-900">
+                      {t.students}:
+                    </span>{" "}
+                    {guests || "-"}
+                  </p>
+
+                  <p className="text-start">
+                    <span className="font-semibold text-slate-900">
+                      {t.message}:
+                    </span>{" "}
+                    {request || "-"}
+                  </p>
                 </div>
               </div>
             )}
