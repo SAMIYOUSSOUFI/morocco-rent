@@ -24,28 +24,23 @@ export default function AdminHostRequestsPage() {
 
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [loading, setLoading] = useState(true);
+
   const [requests, setRequests] = useState<HostRequest[]>([]);
   const [errorMessage, setErrorMessage] = useState("");
-  const [processingId, setProcessingId] = useState<number | null>(null);
+
+  const [processingId, setProcessingId] = useState<number | null>(
+    null
+  );
 
   useEffect(() => {
     const checkAdminAndLoad = async () => {
-      setCheckingAuth(true);
-      setLoading(true);
-
       const {
         data: { user },
-        error: userError,
       } = await supabase.auth.getUser();
-
-      if (userError || !user) {
-        router.push("/admin-login");
-        return;
-      }
 
       const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL;
 
-      if (user.email !== adminEmail) {
+      if (!user || user.email !== adminEmail) {
         router.push("/admin-login");
         return;
       }
@@ -72,19 +67,25 @@ export default function AdminHostRequestsPage() {
   }, [router]);
 
   const removeRequestFromPage = (requestId: number) => {
-    setRequests((prev) => prev.filter((item) => item.id !== requestId));
+    setRequests((prev) =>
+      prev.filter((item) => item.id !== requestId)
+    );
   };
 
   const handleApprove = async (request: HostRequest) => {
-    const confirmed = window.confirm("Approve this host request?");
+    const confirmed = window.confirm(
+      "Approve this host request?"
+    );
+
     if (!confirmed) return;
 
     setProcessingId(request.id);
-    setErrorMessage("");
 
     const { error: requestError } = await supabase
       .from("host_requests")
-      .update({ status: "verified" })
+      .update({
+        status: "verified",
+      })
       .eq("id", request.id);
 
     if (requestError) {
@@ -109,19 +110,24 @@ export default function AdminHostRequestsPage() {
     }
 
     removeRequestFromPage(request.id);
+
     setProcessingId(null);
   };
 
   const handleReject = async (request: HostRequest) => {
-    const confirmed = window.confirm("Reject this host request?");
+    const confirmed = window.confirm(
+      "Reject this host request?"
+    );
+
     if (!confirmed) return;
 
     setProcessingId(request.id);
-    setErrorMessage("");
 
     const { error: requestError } = await supabase
       .from("host_requests")
-      .update({ status: "rejected" })
+      .update({
+        status: "rejected",
+      })
       .eq("id", request.id);
 
     if (requestError) {
@@ -145,36 +151,41 @@ export default function AdminHostRequestsPage() {
     }
 
     removeRequestFromPage(request.id);
+
     setProcessingId(null);
   };
 
   if (checkingAuth || loading) {
     return (
-      <main className="min-h-screen bg-[#f8f6f2] flex items-center justify-center">
-        <h1 className="text-2xl font-bold">Loading host requests...</h1>
+      <main className="min-h-screen bg-[#f8f6f2] flex items-center justify-center text-slate-900">
+        <h1 className="text-2xl font-bold">
+          Loading host requests...
+        </h1>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f6f2] px-6 py-10">
+    <main className="min-h-screen bg-[#f8f6f2] px-6 py-10 text-slate-900">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-4xl font-bold">Host Verification Requests</h1>
+            <h1 className="text-4xl font-bold text-slate-900">
+              Host Verification Requests
+            </h1>
+
             <p className="text-gray-600 mt-2">
-              Approve or reject pending host verification submissions.
+              Approve or reject pending host verification
+              submissions.
             </p>
           </div>
 
-          <div className="flex gap-3">
-            <a
-              href="/admin"
-              className="border border-gray-300 bg-white px-5 py-3 rounded-xl hover:bg-gray-50"
-            >
-              Back to Admin
-            </a>
-          </div>
+          <a
+            href="/admin"
+            className="border border-gray-300 bg-white px-5 py-3 rounded-xl font-semibold text-slate-900 hover:bg-gray-50"
+          >
+            Back to Admin
+          </a>
         </div>
 
         {errorMessage && (
@@ -184,103 +195,138 @@ export default function AdminHostRequestsPage() {
         )}
 
         {requests.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow p-8">
-            <p className="text-lg font-medium">No pending host requests found.</p>
+          <div className="bg-white rounded-2xl shadow p-8 text-slate-900">
+            <p className="text-lg font-semibold">
+              No pending host requests found.
+            </p>
+
             <p className="text-gray-600 mt-2">
-              Approved or rejected requests will not appear here.
+              Approved or rejected requests will not appear
+              here.
             </p>
           </div>
         ) : (
           <div className="space-y-6">
             {requests.map((request) => {
-              const isProcessing = processingId === request.id;
+              const isProcessing =
+                processingId === request.id;
 
               return (
                 <div
                   key={request.id}
-                  className="bg-white rounded-2xl shadow p-6"
+                  className="bg-white rounded-2xl shadow p-6 text-slate-900"
                 >
                   <div className="grid md:grid-cols-2 gap-4 mb-5">
                     <p>
-                      <span className="font-semibold">Request ID:</span>{" "}
+                      <span className="font-semibold">
+                        Request ID:
+                      </span>{" "}
                       {request.id}
                     </p>
 
                     <p>
-                      <span className="font-semibold">Status:</span>{" "}
+                      <span className="font-semibold">
+                        Status:
+                      </span>{" "}
                       {request.status}
                     </p>
 
                     <p>
-                      <span className="font-semibold">Full name:</span>{" "}
+                      <span className="font-semibold">
+                        Full name:
+                      </span>{" "}
                       {request.full_name}
                     </p>
 
                     <p>
-                      <span className="font-semibold">Phone:</span>{" "}
+                      <span className="font-semibold">
+                        Phone:
+                      </span>{" "}
                       {request.phone}
                     </p>
 
                     <p>
-                      <span className="font-semibold">City:</span>{" "}
+                      <span className="font-semibold">
+                        City:
+                      </span>{" "}
                       {request.city || "-"}
                     </p>
 
                     <p>
-                      <span className="font-semibold">Address:</span>{" "}
+                      <span className="font-semibold">
+                        Address:
+                      </span>{" "}
                       {request.address || "-"}
                     </p>
 
                     <p>
-                      <span className="font-semibold">Document type:</span>{" "}
+                      <span className="font-semibold">
+                        Document type:
+                      </span>{" "}
                       {request.document_type}
                     </p>
 
                     <p>
-                      <span className="font-semibold">Submitted:</span>{" "}
-                      {new Date(request.created_at).toLocaleString()}
+                      <span className="font-semibold">
+                        Submitted:
+                      </span>{" "}
+                      {new Date(
+                        request.created_at
+                      ).toLocaleString()}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-4 mb-6">
-                    {request.document_url && (
-                      <a
-                        href={request.document_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="bg-slate-900 text-white px-5 py-3 rounded-xl hover:bg-slate-800"
-                      >
-                        Open Document
-                      </a>
-                    )}
+                    {request.document_url &&
+                      request.document_url !==
+                        "Not required" && (
+                        <a
+                          href={request.document_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="bg-slate-900 text-white px-5 py-3 rounded-xl hover:bg-slate-800"
+                        >
+                          Open Document
+                        </a>
+                      )}
 
-                    {request.selfie_url && (
-                      <a
-                        href={request.selfie_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="bg-slate-700 text-white px-5 py-3 rounded-xl hover:bg-slate-600"
-                      >
-                        Open Selfie
-                      </a>
-                    )}
+                    {request.selfie_url &&
+                      request.selfie_url !==
+                        "Not required" && (
+                        <a
+                          href={request.selfie_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="bg-slate-700 text-white px-5 py-3 rounded-xl hover:bg-slate-600"
+                        >
+                          Open Selfie
+                        </a>
+                      )}
                   </div>
 
                   <div className="flex flex-wrap gap-3">
                     <button
-                      onClick={() => handleApprove(request)}
+                      onClick={() =>
+                        handleApprove(request)
+                      }
                       disabled={isProcessing}
-                      className="bg-green-600 text-white px-5 py-3 rounded-xl font-semibold disabled:opacity-50 hover:bg-green-700"
+                      className="bg-green-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-green-700 disabled:opacity-50"
                     >
-                      {isProcessing ? "Processing..." : "Approve"}
+                      {isProcessing
+                        ? "Processing..."
+                        : "Approve"}
                     </button>
 
                     <button
-                      onClick={() => handleReject(request)}
+                      onClick={() =>
+                        handleReject(request)
+                      }
                       disabled={isProcessing}
-                      className="bg-red-600 text-white px-5 py-3 rounded-xl font-semibold disabled:opacity-50 hover:bg-red-700"
+                      className="bg-red-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-red-700 disabled:opacity-50"
                     >
-                      {isProcessing ? "Processing..." : "Reject"}
+                      {isProcessing
+                        ? "Processing..."
+                        : "Reject"}
                     </button>
                   </div>
                 </div>
