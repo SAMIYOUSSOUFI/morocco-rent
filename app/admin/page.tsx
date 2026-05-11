@@ -3,7 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { DEFAULT_LANG, Lang, getSavedLanguage, saveLanguage } from "@/lib/language";
+import {
+  DEFAULT_LANG,
+  Lang,
+  getSavedLanguage,
+  saveLanguage,
+} from "@/lib/language";
 
 type Property = {
   id: number;
@@ -324,8 +329,7 @@ export default function AdminPage() {
 
   const latestProperty = useMemo(() => properties[0], [properties]);
   const latestBooking = useMemo(() => bookings[0], [bookings]);
-
-  const handleDeleteProperty = async (id: number) => {
+    const handleDeleteProperty = async (id: number) => {
     const confirmed = window.confirm(t.confirmDeleteListing);
     if (!confirmed) return;
 
@@ -359,19 +363,25 @@ export default function AdminPage() {
   };
 
   return (
-    <main dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-[#f8f6f2] px-6 py-10">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-10">
+    <main
+      dir={isRTL ? "rtl" : "ltr"}
+      className="min-h-screen bg-[#f8f6f2] px-6 py-10 text-slate-900"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-4xl font-bold text-start">{t.title}</h1>
-            <p className="text-gray-600 mt-2 text-start">{t.subtitle}</p>
+            <h1 className="text-start text-4xl font-bold text-slate-900">
+              {t.title}
+            </h1>
+
+            <p className="mt-2 text-start text-gray-600">{t.subtitle}</p>
           </div>
 
-          <div className="flex flex-wrap gap-3 items-center">
+          <div className="flex flex-wrap items-center gap-3">
             <select
               value={lang}
               onChange={(e) => setLang(e.target.value as Lang)}
-              className="bg-white text-black px-4 py-2 rounded-xl outline-none border"
+              className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-black outline-none"
             >
               <option value="darija">DAR</option>
               <option value="ar">AR</option>
@@ -382,28 +392,28 @@ export default function AdminPage() {
 
             <a
               href="/"
-              className="border border-gray-300 bg-white px-5 py-3 rounded-xl"
+              className="rounded-xl border border-gray-300 bg-white px-5 py-3 text-slate-900"
             >
               {t.home}
             </a>
 
             <a
               href="/host"
-              className="border border-gray-300 bg-white px-5 py-3 rounded-xl"
+              className="rounded-xl border border-gray-300 bg-white px-5 py-3 text-slate-900"
             >
               {t.host}
             </a>
 
             <a
               href="/admin-host-requests"
-              className="border border-gray-300 bg-white px-5 py-3 rounded-xl"
+              className="rounded-xl border border-gray-300 bg-white px-5 py-3 text-slate-900"
             >
               {t.hostRequests}
             </a>
 
             <button
               onClick={handleLogout}
-              className="bg-slate-900 text-white px-5 py-3 rounded-xl"
+              className="rounded-xl bg-slate-900 px-5 py-3 text-white"
             >
               {t.logout}
             </button>
@@ -411,68 +421,83 @@ export default function AdminPage() {
         </div>
 
         {loading ? (
-          <div className="bg-white rounded-2xl shadow p-8">
-            <p className="text-lg text-start">{t.loading}</p>
+          <div className="rounded-2xl bg-white p-8 text-slate-900 shadow">
+            <p className="text-start text-lg text-slate-700">{t.loading}</p>
           </div>
         ) : errorMessage ? (
-          <div className="bg-red-100 text-red-700 rounded-2xl p-6 text-start">
+          <div className="rounded-2xl bg-red-100 p-6 text-start text-red-700">
             {errorMessage}
           </div>
         ) : (
           <div className="space-y-10">
-            <section className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
-              <div className="bg-white rounded-2xl shadow p-6">
-                <p className="text-sm text-gray-500 mb-2 text-start">{t.totalListings}</p>
-                <h2 className="text-4xl font-bold text-start">{properties.length}</h2>
+            <section className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+              <div className="rounded-2xl bg-white p-6 text-slate-900 shadow">
+                <p className="mb-2 text-start text-sm text-gray-500">
+                  {t.totalListings}
+                </p>
+                <h2 className="text-start text-4xl font-bold text-slate-900">
+                  {properties.length}
+                </h2>
               </div>
 
-              <div className="bg-white rounded-2xl shadow p-6">
-                <p className="text-sm text-gray-500 mb-2 text-start">{t.totalRequests}</p>
-                <h2 className="text-4xl font-bold text-start">{bookings.length}</h2>
+              <div className="rounded-2xl bg-white p-6 text-slate-900 shadow">
+                <p className="mb-2 text-start text-sm text-gray-500">
+                  {t.totalRequests}
+                </p>
+                <h2 className="text-start text-4xl font-bold text-slate-900">
+                  {bookings.length}
+                </h2>
               </div>
 
-              <div className="bg-white rounded-2xl shadow p-6">
-                <p className="text-sm text-gray-500 mb-2 text-start">{t.latestListing}</p>
-                <h2 className="text-xl font-bold text-start">
+              <div className="rounded-2xl bg-white p-6 text-slate-900 shadow">
+                <p className="mb-2 text-start text-sm text-gray-500">
+                  {t.latestListing}
+                </p>
+                <h2 className="text-start text-xl font-bold text-slate-900">
                   {latestProperty ? latestProperty.title : t.noListings}
                 </h2>
-                <p className="text-gray-600 mt-2 text-start">
+                <p className="mt-2 text-start text-gray-600">
                   {latestProperty ? latestProperty.city : "-"}
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl shadow p-6">
-                <p className="text-sm text-gray-500 mb-2 text-start">{t.latestRequest}</p>
-                <h2 className="text-xl font-bold text-start">
+              <div className="rounded-2xl bg-white p-6 text-slate-900 shadow">
+                <p className="mb-2 text-start text-sm text-gray-500">
+                  {t.latestRequest}
+                </p>
+                <h2 className="text-start text-xl font-bold text-slate-900">
                   {latestBooking ? latestBooking.property_title : t.noRequests}
                 </h2>
-                <p className="text-gray-600 mt-2 text-start">
+                <p className="mt-2 text-start text-gray-600">
                   {latestBooking ? latestBooking.full_name || "-" : "-"}
                 </p>
               </div>
             </section>
 
             <section>
-              <div className="flex items-center justify-between mb-5">
-                <h2 className="text-3xl font-bold text-start">{t.listings}</h2>
+              <div className="mb-5 flex items-center justify-between">
+                <h2 className="text-start text-3xl font-bold text-slate-900">
+                  {t.listings}
+                </h2>
+
                 <a
                   href="/host"
-                  className="bg-slate-900 text-white px-5 py-3 rounded-xl"
+                  className="rounded-xl bg-slate-900 px-5 py-3 text-white"
                 >
                   {t.addNew}
                 </a>
               </div>
 
               {properties.length === 0 ? (
-                <div className="bg-white rounded-2xl shadow p-6 text-start">
+                <div className="rounded-2xl bg-white p-6 text-start text-slate-900 shadow">
                   {t.noListings}
                 </div>
               ) : (
-                <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                   {properties.map((property) => (
                     <div
                       key={property.id}
-                      className="bg-white rounded-2xl shadow overflow-hidden"
+                      className="overflow-hidden rounded-2xl bg-white text-slate-900 shadow"
                     >
                       <img
                         src={
@@ -481,61 +506,69 @@ export default function AdminPage() {
                             : FALLBACK_IMAGE
                         }
                         alt={property.title}
-                        className="w-full h-52 object-cover"
+                        className="h-52 w-full object-cover"
                       />
-                      <div className="p-5">
-                        <p className="text-sm text-slate-500 mb-1 text-start">
+
+                      <div className="p-5 text-slate-900">
+                        <p className="mb-1 text-start text-sm text-slate-500">
                           {t.listingId}: {property.id}
                         </p>
 
-                        <h3 className="text-2xl font-semibold mb-2 text-start">
+                        <h3 className="mb-2 text-start text-2xl font-semibold text-slate-900">
                           {property.title}
                         </h3>
 
-                        <p className="text-gray-600 mb-2 text-start">{property.city}</p>
+                        <p className="mb-2 text-start text-gray-600">
+                          {property.city}
+                        </p>
 
                         {property.university && (
-                          <p className="text-sm text-gray-600 mb-1 text-start">
+                          <p className="mb-1 text-start text-sm text-gray-600">
                             {t.near}: {property.university}
                           </p>
                         )}
 
                         {property.room_type && (
-                          <p className="text-sm text-gray-600 mb-1 text-start">
+                          <p className="mb-1 text-start text-sm text-gray-600">
                             {t.roomType}: {property.room_type}
                           </p>
                         )}
 
                         {property.gender_preference && (
-                          <p className="text-sm text-gray-600 mb-1 text-start">
+                          <p className="mb-1 text-start text-sm text-gray-600">
                             {t.preference}: {property.gender_preference}
                           </p>
                         )}
 
-                        <p className="text-gray-500 mb-2 text-start">{property.details}</p>
+                        <p className="mb-2 text-start text-gray-600">
+                          {property.details}
+                        </p>
 
-                        <div className="flex flex-wrap gap-2 mb-3">
-                          <span className="bg-slate-100 text-slate-700 text-xs px-3 py-1 rounded-full">
+                        <div className="mb-3 flex flex-wrap gap-2">
+                          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700">
                             {t.furnished}: {property.furnished ? t.yes : t.no}
                           </span>
-                          <span className="bg-slate-100 text-slate-700 text-xs px-3 py-1 rounded-full">
+
+                          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700">
                             {t.bills}: {property.bills_included ? t.yes : t.no}
                           </span>
                         </div>
 
-                        <p className="text-xl font-bold mb-4 text-start">{property.price}</p>
+                        <p className="mb-4 text-start text-xl font-bold text-slate-900">
+                          {property.price}
+                        </p>
 
                         <div className="flex gap-3">
                           <a
                             href={`/edit-property/${property.id}`}
-                            className="flex-1 text-center bg-slate-900 text-white px-4 py-3 rounded-xl font-semibold transition duration-300 hover:opacity-90"
+                            className="flex-1 rounded-xl bg-slate-900 px-4 py-3 text-center font-semibold text-white transition duration-300 hover:opacity-90"
                           >
                             {t.edit}
                           </a>
 
                           <button
                             onClick={() => handleDeleteProperty(property.id)}
-                            className="flex-1 bg-red-600 text-white px-4 py-3 rounded-xl font-semibold transition duration-300 hover:opacity-90"
+                            className="flex-1 rounded-xl bg-red-600 px-4 py-3 font-semibold text-white transition duration-300 hover:opacity-90"
                           >
                             {t.delete}
                           </button>
@@ -548,10 +581,12 @@ export default function AdminPage() {
             </section>
 
             <section>
-              <h2 className="text-3xl font-bold mb-5 text-start">{t.requests}</h2>
+              <h2 className="mb-5 text-start text-3xl font-bold text-slate-900">
+                {t.requests}
+              </h2>
 
               {bookings.length === 0 ? (
-                <div className="bg-white rounded-2xl shadow p-6 text-start">
+                <div className="rounded-2xl bg-white p-6 text-start text-slate-900 shadow">
                   {t.noRequests}
                 </div>
               ) : (
@@ -559,44 +594,83 @@ export default function AdminPage() {
                   {bookings.map((booking) => (
                     <div
                       key={booking.id}
-                      className="bg-white rounded-2xl shadow p-6"
+                      className="rounded-2xl bg-white p-6 text-slate-900 shadow"
                     >
-                      <div className="grid md:grid-cols-2 gap-4 text-gray-700 mb-4">
+                      <div className="mb-4 grid gap-4 text-gray-700 md:grid-cols-2">
                         <p className="text-start">
-                          <span className="font-semibold">{t.requestId}:</span> {booking.id}
+                          <span className="font-semibold text-slate-900">
+                            {t.requestId}:
+                          </span>{" "}
+                          {booking.id}
                         </p>
+
                         <p className="text-start">
-                          <span className="font-semibold">{t.propertyId}:</span> {booking.property_id}
+                          <span className="font-semibold text-slate-900">
+                            {t.propertyId}:
+                          </span>{" "}
+                          {booking.property_id}
                         </p>
+
                         <p className="text-start">
-                          <span className="font-semibold">{t.listingName}:</span> {booking.property_title}
+                          <span className="font-semibold text-slate-900">
+                            {t.listingName}:
+                          </span>{" "}
+                          {booking.property_title}
                         </p>
+
                         <p className="text-start">
-                          <span className="font-semibold">{t.fullName}:</span> {booking.full_name || "-"}
+                          <span className="font-semibold text-slate-900">
+                            {t.fullName}:
+                          </span>{" "}
+                          {booking.full_name || "-"}
                         </p>
+
                         <p className="text-start">
-                          <span className="font-semibold">{t.phone}:</span> {booking.phone || "-"}
+                          <span className="font-semibold text-slate-900">
+                            {t.phone}:
+                          </span>{" "}
+                          {booking.phone || "-"}
                         </p>
+
                         <p className="text-start">
-                          <span className="font-semibold">{t.email}:</span> {booking.email || "-"}
+                          <span className="font-semibold text-slate-900">
+                            {t.email}:
+                          </span>{" "}
+                          {booking.email || "-"}
                         </p>
+
                         <p className="text-start">
-                          <span className="font-semibold">{t.moveIn}:</span> {booking.check_in || "-"}
+                          <span className="font-semibold text-slate-900">
+                            {t.moveIn}:
+                          </span>{" "}
+                          {booking.check_in || "-"}
                         </p>
+
                         <p className="text-start">
-                          <span className="font-semibold">{t.moveOut}:</span> {booking.check_out || "-"}
+                          <span className="font-semibold text-slate-900">
+                            {t.moveOut}:
+                          </span>{" "}
+                          {booking.check_out || "-"}
                         </p>
+
                         <p className="text-start">
-                          <span className="font-semibold">{t.students}:</span> {booking.guests || "-"}
+                          <span className="font-semibold text-slate-900">
+                            {t.students}:
+                          </span>{" "}
+                          {booking.guests || "-"}
                         </p>
+
                         <p className="text-start">
-                          <span className="font-semibold">{t.message}:</span> {booking.special_request || "-"}
+                          <span className="font-semibold text-slate-900">
+                            {t.message}:
+                          </span>{" "}
+                          {booking.special_request || "-"}
                         </p>
                       </div>
 
                       <button
                         onClick={() => handleDeleteBooking(booking.id)}
-                        className="bg-red-600 text-white px-5 py-3 rounded-xl font-semibold transition duration-300 hover:opacity-90"
+                        className="rounded-xl bg-red-600 px-5 py-3 font-semibold text-white transition duration-300 hover:opacity-90"
                       >
                         {t.delete}
                       </button>
