@@ -310,7 +310,7 @@ export default function Home() {
               <img
                 src="/logo.png"
                 alt="Maskan Student Logo"
-                className="h-20 w-auto transition duration-300 hover:scale-105 md:h-28"
+                className="h-28 w-auto transition duration-300 hover:scale-105 md:h-36"
               />
             </a>
 
