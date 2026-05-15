@@ -30,9 +30,9 @@ type CurrentUser = {
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80";
 
-// Morocco night city — dark & fits amber theme perfectly
+// Students on campus — fits the student housing theme perfectly
 const HERO_BG =
-  "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1920&q=80";
+  "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1920&q=80";
 
 const translations = {
   darija: {
