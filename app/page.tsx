@@ -30,6 +30,10 @@ type CurrentUser = {
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80";
 
+// Morocco night city — dark & fits amber theme perfectly
+const HERO_BG =
+  "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1920&q=80";
+
 const translations = {
   darija: {
     brand: "Maskan Student",
@@ -44,7 +48,7 @@ const translations = {
     signup: "إنشاء حساب",
     logout: "خروج",
     account: "الحساب",
-    heroTitle: "لقى سكن الطلبة قريب للجامعة ديالك فالمغرب",
+    heroTitle: "بلا صداع الراس — لقى السكن اللي كيناسبك",
     heroText: "غرف، ستوديوهات وشقق مشتركة موجدين خصيصًا للطلبة.",
     city: "المدينة",
     university: "الجامعة",
@@ -69,7 +73,7 @@ const translations = {
     signup: "إنشاء حساب",
     logout: "تسجيل الخروج",
     account: "الحساب",
-    heroTitle: "اعثر على سكن طلابي قريب من جامعتك في المغرب",
+    heroTitle: "بدون عناء — اعثر على السكن المناسب لك",
     heroText: "غرف، شقق مشتركة، واستوديوهات مخصصة للطلاب.",
     city: "المدينة",
     university: "الجامعة",
@@ -94,7 +98,7 @@ const translations = {
     signup: "Sign up",
     logout: "Log out",
     account: "Account",
-    heroTitle: "Find student housing near your campus in Morocco",
+    heroTitle: "No stress — find the housing that fits you",
     heroText: "Rooms, shared apartments and studios made for students.",
     city: "City",
     university: "University",
@@ -119,7 +123,7 @@ const translations = {
     signup: "Créer un compte",
     logout: "Déconnexion",
     account: "Compte",
-    heroTitle: "Trouvez un logement étudiant près de votre campus au Maroc",
+    heroTitle: "Sans prise de tête — trouve le logement qui te convient",
     heroText: "Chambres, appartements partagés et studios pour étudiants.",
     city: "Ville",
     university: "Université",
@@ -144,7 +148,7 @@ const translations = {
     signup: "Crear cuenta",
     logout: "Cerrar sesión",
     account: "Cuenta",
-    heroTitle: "Encuentra alojamiento estudiantil cerca de tu campus en Marruecos",
+    heroTitle: "Sin estrés — encuentra el alojamiento que te conviene",
     heroText: "Habitaciones, pisos compartidos y estudios para estudiantes.",
     city: "Ciudad",
     university: "Universidad",
@@ -256,7 +260,7 @@ export default function Home() {
           to   { opacity: 1; transform: translateY(0); }
         }
         @keyframes softZoom {
-          from { transform: scale(1.04); }
+          from { transform: scale(1.06); }
           to   { transform: scale(1); }
         }
         @keyframes shimmer {
@@ -268,34 +272,35 @@ export default function Home() {
         .animate-fade-up-delay-1 { opacity:0; animation: fadeUp 0.9s ease forwards; animation-delay:.18s; }
         .animate-fade-up-delay-2 { opacity:0; animation: fadeUp 0.9s ease forwards; animation-delay:.36s; }
         .animate-card            { opacity:0; animation: fadeUp 0.8s ease forwards; }
-        .hero-bg-zoom            { animation: softZoom 1.6s ease forwards; }
-        .skeleton-shimmer {
-          background: linear-gradient(90deg, #1a1a1a 25%, #252525 50%, #1a1a1a 75%);
-          background-size: 400px 100%;
-          animation: shimmer 1.4s infinite linear;
-        }
+        .hero-bg-zoom            { animation: softZoom 2s ease forwards; }
       `}</style>
 
       {/* ── Hero ── */}
       <section
         className="relative min-h-screen bg-cover bg-center hero-bg-zoom"
-        style={{ backgroundImage: "url('/moroccan-campus-bg.png')" }}
+        style={{ backgroundImage: `url('${HERO_BG}')` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
+        {/* dark overlay — stronger for dark theme */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-[#0a0a0a]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent" />
 
         {/* ── Nav ── */}
-        <nav className="relative z-20 animate-fade-down border-b border-white/10 bg-black/30 backdrop-blur-md" ref={menuRef}>
+        <nav className="relative z-20 animate-fade-down border-b border-white/10 bg-black/40 backdrop-blur-md" ref={menuRef}>
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 text-white md:px-6 md:py-5">
             <a href="/" className="flex shrink-0 items-center">
               <img src="/logo.png" alt="Maskan Student Logo" className="h-12 w-auto transition duration-300 hover:scale-105 md:h-14" />
             </a>
 
             <div className="hidden items-center gap-7 text-sm font-medium md:flex">
-              <a href="/" className="transition hover:text-amber-400">{t.home}</a>
-              <a href="/listings" className="transition hover:text-amber-400">{t.listings}</a>
-              <a href="/host" className="transition hover:text-amber-400">{t.addListing}</a>
-              <a href="/about" className="transition hover:text-amber-400">{t.about}</a>
-              <a href="/contact" className="transition hover:text-amber-400">{t.contact}</a>
+              {[
+                { href: "/", label: t.home },
+                { href: "/listings", label: t.listings },
+                { href: "/host", label: t.addListing },
+                { href: "/about", label: t.about },
+                { href: "/contact", label: t.contact },
+              ].map(({ href, label }) => (
+                <a key={href} href={href} className="transition hover:text-amber-400">{label}</a>
+              ))}
             </div>
 
             <div className="flex items-center gap-2 md:gap-3">
@@ -304,11 +309,9 @@ export default function Home() {
                 onChange={(e) => setLang(e.target.value as Lang)}
                 className="hidden rounded-xl bg-white/10 border border-white/20 px-3 py-2 text-sm text-white outline-none backdrop-blur transition hover:bg-white/20 md:block"
               >
-                <option value="darija" className="text-black">DAR</option>
-                <option value="ar" className="text-black">AR</option>
-                <option value="en" className="text-black">EN</option>
-                <option value="fr" className="text-black">FR</option>
-                <option value="es" className="text-black">ES</option>
+                {["darija", "ar", "en", "fr", "es"].map((l) => (
+                  <option key={l} value={l} className="text-black">{l.toUpperCase().slice(0, 3)}</option>
+                ))}
               </select>
 
               {!currentUser && (
@@ -334,7 +337,7 @@ export default function Home() {
 
           {/* ── Dropdown ── */}
           {menuOpen && (
-            <div className="mx-4 rounded-2xl bg-[#111] border border-[#222] p-4 text-white shadow-2xl md:absolute md:right-6 md:top-20 md:mx-0 md:w-80">
+            <div className="mx-4 rounded-2xl bg-[#111] border border-[#222] p-4 shadow-2xl md:absolute md:right-6 md:top-20 md:mx-0 md:w-80">
               <div className="grid gap-2 text-sm font-semibold">
                 {currentUser ? (
                   <div className="rounded-2xl bg-[#1a1a1a] border border-[#2a2a2a] p-4">
@@ -343,8 +346,8 @@ export default function Home() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-2 gap-2 md:hidden">
-                    <a href="/login" className="rounded-xl border border-[#333] px-4 py-3 text-center text-white hover:border-amber-400 hover:text-amber-400">{t.login}</a>
-                    <a href="/signup" className="rounded-xl bg-amber-400 px-4 py-3 text-center font-bold text-black hover:bg-amber-300">{t.signup}</a>
+                    <a href="/login" className="rounded-xl border border-[#333] px-4 py-3 text-center text-white hover:border-amber-400 hover:text-amber-400 transition">{t.login}</a>
+                    <a href="/signup" className="rounded-xl bg-amber-400 px-4 py-3 text-center font-bold text-black hover:bg-amber-300 transition">{t.signup}</a>
                   </div>
                 )}
                 {[
@@ -355,9 +358,7 @@ export default function Home() {
                   { href: "/contact", label: t.contact },
                   { href: "/become-host", label: t.becomeHost },
                 ].map(({ href, label }) => (
-                  <a key={href} href={href} className="rounded-xl px-4 py-3 text-gray-300 hover:bg-[#1a1a1a] hover:text-amber-400 transition">
-                    {label}
-                  </a>
+                  <a key={href} href={href} className="rounded-xl px-4 py-3 text-gray-300 hover:bg-[#1a1a1a] hover:text-amber-400 transition">{label}</a>
                 ))}
                 {showAdminButton && (
                   <a href="/admin-login" className="rounded-xl px-4 py-3 text-gray-300 hover:bg-[#1a1a1a] hover:text-amber-400 transition">{t.admin}</a>
@@ -367,11 +368,9 @@ export default function Home() {
                   onChange={(e) => setLang(e.target.value as Lang)}
                   className="rounded-xl border border-[#333] bg-[#1a1a1a] px-4 py-3 text-white outline-none md:hidden"
                 >
-                  <option value="darija">DAR</option>
-                  <option value="ar">AR</option>
-                  <option value="en">EN</option>
-                  <option value="fr">FR</option>
-                  <option value="es">ES</option>
+                  {["darija", "ar", "en", "fr", "es"].map((l) => (
+                    <option key={l} value={l}>{l.toUpperCase().slice(0, 3)}</option>
+                  ))}
                 </select>
                 {currentUser && (
                   <button onClick={handleLogout} className="rounded-xl bg-red-500/20 border border-red-500/30 px-4 py-3 text-red-400 hover:bg-red-500/30 transition">
@@ -386,12 +385,11 @@ export default function Home() {
         {/* ── Hero Content ── */}
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-14 md:px-6 md:pb-24 md:pt-20">
           <div className="max-w-3xl">
-            {/* badge */}
-            <div className="animate-fade-up mb-4 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-sm text-amber-400">
+            <div className="animate-fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-sm text-amber-400">
               <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
               Morocco's #1 Student Housing Platform
             </div>
-            <h2 className="animate-fade-up mb-4 text-start text-4xl font-extrabold leading-tight md:mb-6 md:text-7xl">
+            <h2 className="animate-fade-up mb-4 text-start text-4xl font-extrabold leading-tight md:mb-6 md:text-6xl">
               {t.heroTitle}
             </h2>
             <p className="animate-fade-up-delay-1 mb-8 text-start text-lg text-gray-400 md:mb-10 md:text-xl">
@@ -402,22 +400,26 @@ export default function Home() {
           {/* ── Search Bar ── */}
           <form
             onSubmit={handleSearch}
-            className="animate-fade-up-delay-2 max-w-5xl rounded-2xl bg-[#111] border border-[#222] p-4 shadow-2xl md:p-5"
+            className="animate-fade-up-delay-2 max-w-5xl rounded-2xl bg-[#111]/90 border border-[#222] p-4 shadow-2xl backdrop-blur-sm md:p-5"
           >
             <div className="grid gap-4 md:grid-cols-4 md:items-center">
-              <div className="rounded-xl border border-[#2a2a2a] bg-[#0a0a0a] px-4 py-4 transition hover:border-amber-400/50">
-                <p className="mb-1 text-xs text-gray-500">{t.city}</p>
-                <input type="text" value={city} onChange={(e) => setCity(e.target.value)} placeholder={t.cityPlaceholder} className="w-full bg-transparent text-sm text-white outline-none placeholder:text-gray-600" />
-              </div>
-              <div className="rounded-xl border border-[#2a2a2a] bg-[#0a0a0a] px-4 py-4 transition hover:border-amber-400/50">
-                <p className="mb-1 text-xs text-gray-500">{t.university}</p>
-                <input type="text" value={university} onChange={(e) => setUniversity(e.target.value)} placeholder={t.universityPlaceholder} className="w-full bg-transparent text-sm text-white outline-none placeholder:text-gray-600" />
-              </div>
-              <div className="rounded-xl border border-[#2a2a2a] bg-[#0a0a0a] px-4 py-4 transition hover:border-amber-400/50">
-                <p className="mb-1 text-xs text-gray-500">{t.moveIn}</p>
-                <input type="date" value={moveIn} onChange={(e) => setMoveIn(e.target.value)} className="w-full bg-transparent text-sm text-white outline-none [color-scheme:dark]" />
-              </div>
-              <button type="submit" className="rounded-xl bg-amber-400 px-6 py-4 text-center text-sm font-bold text-black transition hover:bg-amber-300 hover:scale-105 active:scale-95">
+              {[
+                { label: t.city, value: city, setter: setCity, placeholder: t.cityPlaceholder, type: "text" },
+                { label: t.university, value: university, setter: setUniversity, placeholder: t.universityPlaceholder, type: "text" },
+                { label: t.moveIn, value: moveIn, setter: setMoveIn, placeholder: "", type: "date" },
+              ].map(({ label, value, setter, placeholder, type }) => (
+                <div key={label} className="rounded-xl border border-[#2a2a2a] bg-[#0a0a0a] px-4 py-4 transition hover:border-amber-400/50">
+                  <p className="mb-1 text-xs text-gray-500">{label}</p>
+                  <input
+                    type={type}
+                    value={value}
+                    onChange={(e) => setter(e.target.value)}
+                    placeholder={placeholder}
+                    className="w-full bg-transparent text-sm text-white outline-none placeholder:text-gray-600 [color-scheme:dark]"
+                  />
+                </div>
+              ))}
+              <button type="submit" className="rounded-xl bg-amber-400 px-6 py-4 text-sm font-bold text-black transition hover:bg-amber-300 hover:scale-105 active:scale-95">
                 {t.search}
               </button>
             </div>
@@ -427,20 +429,15 @@ export default function Home() {
 
       {/* ── Featured Listings ── */}
       <section className="mx-auto max-w-7xl px-4 py-10 md:px-6 md:py-14">
-        <div className="mb-8 flex items-center gap-4">
-          <div>
-            <h3 className="text-start text-3xl font-extrabold text-white md:text-4xl">{t.popular}</h3>
-            <div className="mt-2 h-1 w-16 rounded-full bg-amber-400" />
-          </div>
+        <div className="mb-8">
+          <h3 className="text-start text-3xl font-extrabold text-white md:text-4xl">{t.popular}</h3>
+          <div className="mt-2 h-1 w-16 rounded-full bg-amber-400" />
         </div>
 
-        {/* Skeleton */}
         {loadingFeatured ? (
           <div className="grid gap-6 md:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
           </div>
-
-        /* Empty */
         ) : featuredListings.length === 0 ? (
           <div className="animate-fade-up flex flex-col items-center justify-center rounded-2xl border border-[#222] bg-[#111] py-16 text-center">
             <div className="mb-4 text-5xl">🏠</div>
@@ -449,8 +446,6 @@ export default function Home() {
               {t.addListing}
             </a>
           </div>
-
-        /* Grid */
         ) : (
           <div className="grid gap-6 md:grid-cols-3">
             {featuredListings.map((property, index) => (
@@ -467,16 +462,14 @@ export default function Home() {
                     loading="lazy"
                     className="h-56 w-full object-cover transition duration-500 group-hover:scale-105 md:h-64"
                   />
-                  {/* city badge on image */}
                   <span className="absolute top-3 left-3 rounded-full bg-black/60 backdrop-blur px-3 py-1 text-xs font-semibold text-amber-400 border border-amber-400/30">
-                    {property.city}
+                    📍 {property.city}
                   </span>
                 </div>
-
                 <div className="p-5">
                   <h4 className="mb-1 text-start text-lg font-bold text-white">{property.title}</h4>
                   {property.university && (
-                    <p className="mb-2 text-start text-xs text-gray-500">📍 {t.near}: {property.university}</p>
+                    <p className="mb-2 text-start text-xs text-gray-500">{t.near}: {property.university}</p>
                   )}
                   <p className="mb-3 text-start text-sm text-gray-500 line-clamp-2">{property.details}</p>
                   <div className="flex items-center justify-between">
