@@ -9,11 +9,18 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icon.png",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: "https://maskanstudent.com",
+  },
   openGraph: {
     title: "Maskan Student | Student Housing in Morocco",
     description:
       "Find rooms, studios, and shared apartments near universities and campuses in Morocco.",
-    url: "https://maskanstudent.com.",
+    url: "https://maskanstudent.com",
     siteName: "Maskan Student",
     images: [
       {
