@@ -53,7 +53,6 @@ const translations = {
     cityPlaceholder: "تطوان، مرتيل، طنجة...",
     universityPlaceholder: "الكلية، OFPPT، ENSA...",
     popular: "سكنات مميزة",
-    loadingFeatured: "كيتحمّلو الإعلانات...",
     noFeatured: "مازال ما كاينينش إعلانات.",
     near: "قريب من",
   },
@@ -79,7 +78,6 @@ const translations = {
     cityPlaceholder: "تطوان، مرتيل، طنجة...",
     universityPlaceholder: "الكلية، OFPPT، ENSA...",
     popular: "إعلانات مميزة",
-    loadingFeatured: "جارٍ تحميل الإعلانات...",
     noFeatured: "لا توجد إعلانات بعد.",
     near: "قريب من",
   },
@@ -105,7 +103,6 @@ const translations = {
     cityPlaceholder: "Tetouan, Martil, Tangier...",
     universityPlaceholder: "Faculty, OFPPT, ENSA...",
     popular: "Featured Listings",
-    loadingFeatured: "Loading featured listings...",
     noFeatured: "No listings yet.",
     near: "Near",
   },
@@ -131,7 +128,6 @@ const translations = {
     cityPlaceholder: "Tétouan, Martil, Tanger...",
     universityPlaceholder: "Faculté, OFPPT, ENSA...",
     popular: "Annonces mises en avant",
-    loadingFeatured: "Chargement des annonces...",
     noFeatured: "Aucune annonce pour le moment.",
     near: "Près de",
   },
@@ -157,12 +153,35 @@ const translations = {
     cityPlaceholder: "Tetuán, Martil, Tánger...",
     universityPlaceholder: "Facultad, OFPPT, ENSA...",
     popular: "Anuncios destacados",
-    loadingFeatured: "Cargando anuncios...",
     noFeatured: "Todavía no hay anuncios.",
     near: "Cerca de",
   },
 };
 
+// ── Skeleton Card ─────────────────────────────────────────
+function SkeletonCard() {
+  return (
+    <div className="overflow-hidden rounded-2xl bg-white shadow animate-pulse">
+      {/* image placeholder */}
+      <div className="h-56 w-full bg-slate-200 md:h-64" />
+      <div className="p-5 space-y-3">
+        {/* city */}
+        <div className="h-3 w-20 rounded-full bg-slate-200" />
+        {/* title */}
+        <div className="h-5 w-3/4 rounded-full bg-slate-200" />
+        {/* university */}
+        <div className="h-3 w-1/2 rounded-full bg-slate-200" />
+        {/* details */}
+        <div className="h-3 w-full rounded-full bg-slate-200" />
+        <div className="h-3 w-2/3 rounded-full bg-slate-200" />
+        {/* price */}
+        <div className="h-6 w-28 rounded-full bg-slate-200 mt-2" />
+      </div>
+    </div>
+  );
+}
+
+// ── Main Component ────────────────────────────────────────
 export default function Home() {
   const router = useRouter();
   const menuRef = useRef<HTMLDivElement>(null);
@@ -177,28 +196,21 @@ export default function Home() {
   const [currentUser, setCurrentUser] = useState<CurrentUser>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // ── language ──────────────────────────────────────────
   useEffect(() => { setLang(getSavedLanguage()); }, []);
   useEffect(() => { saveLanguage(lang); }, [lang]);
 
-  // ── auth — realtime listener ──────────────────────────
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (_event, session) => {
         const user = session?.user ?? null;
-        setCurrentUser(
-          user ? { id: user.id, email: user.email ?? "" } : null
-        );
+        setCurrentUser(user ? { id: user.id, email: user.email ?? "" } : null);
         const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL;
-        setShowAdminButton(
-          Boolean(user && adminEmail && user.email === adminEmail)
-        );
+        setShowAdminButton(Boolean(user && adminEmail && user.email === adminEmail));
       }
     );
     return () => subscription.unsubscribe();
   }, []);
 
-  // ── close menu on outside click ───────────────────────
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
@@ -209,7 +221,6 @@ export default function Home() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // ── featured listings ─────────────────────────────────
   useEffect(() => {
     const fetchFeaturedListings = async () => {
       const { data, error } = await supabase
@@ -217,11 +228,9 @@ export default function Home() {
         .select("id, title, city, price, image, details, university, created_at")
         .order("created_at", { ascending: false })
         .limit(6);
-
       if (!error) setFeaturedListings(data || []);
       setLoadingFeatured(false);
     };
-
     fetchFeaturedListings();
   }, []);
 
@@ -257,12 +266,21 @@ export default function Home() {
           from { transform: scale(1.04); }
           to   { transform: scale(1); }
         }
-        .animate-fade-down        { animation: fadeDown 0.8s ease forwards; }
-        .animate-fade-up          { animation: fadeUp 0.9s ease forwards; }
-        .animate-fade-up-delay-1  { opacity:0; animation: fadeUp 0.9s ease forwards; animation-delay:.18s; }
-        .animate-fade-up-delay-2  { opacity:0; animation: fadeUp 0.9s ease forwards; animation-delay:.36s; }
-        .animate-card             { opacity:0; animation: fadeUp 0.8s ease forwards; }
-        .hero-bg-zoom             { animation: softZoom 1.6s ease forwards; }
+        @keyframes shimmer {
+          0%   { background-position: -400px 0; }
+          100% { background-position: 400px 0; }
+        }
+        .animate-fade-down       { animation: fadeDown 0.8s ease forwards; }
+        .animate-fade-up         { animation: fadeUp 0.9s ease forwards; }
+        .animate-fade-up-delay-1 { opacity:0; animation: fadeUp 0.9s ease forwards; animation-delay:.18s; }
+        .animate-fade-up-delay-2 { opacity:0; animation: fadeUp 0.9s ease forwards; animation-delay:.36s; }
+        .animate-card            { opacity:0; animation: fadeUp 0.8s ease forwards; }
+        .hero-bg-zoom            { animation: softZoom 1.6s ease forwards; }
+        .animate-pulse div {
+          background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+          background-size: 400px 100%;
+          animation: shimmer 1.4s infinite linear;
+        }
       `}</style>
 
       {/* ── Hero ── */}
@@ -276,11 +294,7 @@ export default function Home() {
         <nav className="relative z-20 animate-fade-down" ref={menuRef}>
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 text-white md:px-6 md:py-6">
             <a href="/" className="flex shrink-0 items-center">
-              <img
-                src="/logo.png"
-                alt="Maskan Student Logo"
-                className="h-12 w-auto transition duration-300 hover:scale-105 md:h-16"
-              />
+              <img src="/logo.png" alt="Maskan Student Logo" className="h-12 w-auto transition duration-300 hover:scale-105 md:h-16" />
             </a>
 
             <div className="hidden items-center gap-7 text-lg md:flex">
@@ -306,12 +320,8 @@ export default function Home() {
 
               {!currentUser && (
                 <div className="hidden items-center gap-2 md:flex">
-                  <a href="/login" className="rounded-xl border border-white px-5 py-2 text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-black">
-                    {t.login}
-                  </a>
-                  <a href="/signup" className="rounded-xl bg-white px-5 py-2 text-black transition duration-300 hover:-translate-y-1 hover:opacity-90">
-                    {t.signup}
-                  </a>
+                  <a href="/login" className="rounded-xl border border-white px-5 py-2 text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-black">{t.login}</a>
+                  <a href="/signup" className="rounded-xl bg-white px-5 py-2 text-black transition duration-300 hover:-translate-y-1 hover:opacity-90">{t.signup}</a>
                 </div>
               )}
 
@@ -325,7 +335,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* ── Dropdown menu ── */}
+          {/* ── Dropdown ── */}
           {menuOpen && (
             <div className="mx-4 rounded-2xl bg-white/95 p-4 text-slate-900 shadow-2xl md:absolute md:right-6 md:top-24 md:mx-0 md:w-80">
               <div className="grid gap-3 text-base font-semibold">
@@ -340,18 +350,15 @@ export default function Home() {
                     <a href="/signup" className="rounded-xl bg-slate-900 px-4 py-3 text-center text-white">{t.signup}</a>
                   </div>
                 )}
-
                 <a href="/" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.home}</a>
                 <a href="/listings" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.listings}</a>
                 <a href="/host" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.addListing}</a>
                 <a href="/about" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.about}</a>
                 <a href="/contact" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.contact}</a>
                 <a href="/become-host" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.becomeHost}</a>
-
                 {showAdminButton && (
                   <a href="/admin-login" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.admin}</a>
                 )}
-
                 <select
                   value={lang}
                   onChange={(e) => setLang(e.target.value as Lang)}
@@ -363,7 +370,6 @@ export default function Home() {
                   <option value="fr">FR</option>
                   <option value="es">ES</option>
                 </select>
-
                 {currentUser && (
                   <button onClick={handleLogout} className="rounded-xl bg-slate-900 px-4 py-3 text-white">
                     {t.logout}
@@ -374,7 +380,7 @@ export default function Home() {
           )}
         </nav>
 
-        {/* ── Hero content ── */}
+        {/* ── Hero Content ── */}
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-14 text-white md:px-6 md:pb-24 md:pt-20">
           <div className="max-w-3xl">
             <h2 className="animate-fade-up mb-4 text-start text-4xl font-bold leading-tight md:mb-6 md:text-7xl">
@@ -392,40 +398,17 @@ export default function Home() {
             <div className="grid gap-4 md:grid-cols-4 md:items-center">
               <div className="rounded-xl border px-4 py-4 text-gray-700 transition duration-300 hover:-translate-y-1 hover:border-slate-900">
                 <p className="mb-1 text-start text-sm text-gray-500">{t.city}</p>
-                <input
-                  type="text"
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                  placeholder={t.cityPlaceholder}
-                  className="w-full bg-transparent text-start outline-none"
-                />
+                <input type="text" value={city} onChange={(e) => setCity(e.target.value)} placeholder={t.cityPlaceholder} className="w-full bg-transparent text-start outline-none" />
               </div>
-
               <div className="rounded-xl border px-4 py-4 text-gray-700 transition duration-300 hover:-translate-y-1 hover:border-slate-900">
                 <p className="mb-1 text-start text-sm text-gray-500">{t.university}</p>
-                <input
-                  type="text"
-                  value={university}
-                  onChange={(e) => setUniversity(e.target.value)}
-                  placeholder={t.universityPlaceholder}
-                  className="w-full bg-transparent text-start outline-none"
-                />
+                <input type="text" value={university} onChange={(e) => setUniversity(e.target.value)} placeholder={t.universityPlaceholder} className="w-full bg-transparent text-start outline-none" />
               </div>
-
               <div className="rounded-xl border px-4 py-4 text-gray-700 transition duration-300 hover:-translate-y-1 hover:border-slate-900">
                 <p className="mb-1 text-start text-sm text-gray-500">{t.moveIn}</p>
-                <input
-                  type="date"
-                  value={moveIn}
-                  onChange={(e) => setMoveIn(e.target.value)}
-                  className="w-full bg-transparent text-start outline-none"
-                />
+                <input type="date" value={moveIn} onChange={(e) => setMoveIn(e.target.value)} className="w-full bg-transparent text-start outline-none" />
               </div>
-
-              <button
-                type="submit"
-                className="rounded-xl bg-slate-900 px-6 py-4 text-center font-semibold text-white transition duration-300 hover:-translate-y-1 hover:scale-105 hover:opacity-90"
-              >
+              <button type="submit" className="rounded-xl bg-slate-900 px-6 py-4 text-center font-semibold text-white transition duration-300 hover:-translate-y-1 hover:scale-105 hover:opacity-90">
                 {t.search}
               </button>
             </div>
@@ -433,18 +416,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Featured listings ── */}
+      {/* ── Featured Listings ── */}
       <section className="mx-auto max-w-7xl bg-white px-4 py-10 text-slate-900 md:px-6 md:py-14">
         <h3 className="animate-fade-up mb-6 text-start text-3xl font-bold text-slate-900 md:mb-8 md:text-4xl">
           {t.popular}
         </h3>
 
+        {/* ── Skeleton Loading ── */}
         {loadingFeatured ? (
-          <p className="text-start text-lg text-slate-700">{t.loadingFeatured}</p>
-        ) : featuredListings.length === 0 ? (
-          <div className="animate-fade-up rounded-2xl bg-white p-8 shadow">
-            <p className="text-start text-lg text-slate-700">{t.noFeatured}</p>
+          <div className="grid gap-6 md:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <SkeletonCard key={i} />
+            ))}
           </div>
+
+        /* ── Empty State ── */
+        ) : featuredListings.length === 0 ? (
+          <div className="animate-fade-up flex flex-col items-center justify-center rounded-2xl bg-slate-50 py-16 text-center">
+            <div className="mb-4 text-5xl">🏠</div>
+            <h4 className="mb-2 text-xl font-bold text-slate-900">{t.noFeatured}</h4>
+            <a href="/host" className="mt-4 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
+              {t.addListing}
+            </a>
+          </div>
+
+        /* ── Listings Grid ── */
         ) : (
           <div className="grid gap-6 md:grid-cols-3">
             {featuredListings.map((property, index) => (
@@ -456,26 +452,17 @@ export default function Home() {
               >
                 <div className="overflow-hidden">
                   <img
-                    src={
-                      property.image && property.image.trim() !== ""
-                        ? property.image
-                        : FALLBACK_IMAGE
-                    }
+                    src={property.image && property.image.trim() !== "" ? property.image : FALLBACK_IMAGE}
                     alt={property.title}
                     loading="lazy"
                     className="h-56 w-full object-cover transition duration-500 hover:scale-110 md:h-64"
                   />
                 </div>
-
                 <div className="bg-white p-5 text-slate-900">
                   <p className="mb-1 text-start text-sm text-slate-500">{property.city}</p>
-                  <h4 className="mb-2 text-start text-xl font-semibold text-slate-900 md:text-2xl">
-                    {property.title}
-                  </h4>
+                  <h4 className="mb-2 text-start text-xl font-semibold text-slate-900 md:text-2xl">{property.title}</h4>
                   {property.university && (
-                    <p className="mb-2 text-start text-sm text-gray-600">
-                      {t.near}: {property.university}
-                    </p>
+                    <p className="mb-2 text-start text-sm text-gray-600">{t.near}: {property.university}</p>
                   )}
                   <p className="mb-2 text-start text-gray-600">{property.details}</p>
                   <p className="text-start text-2xl font-bold text-slate-900">{property.price}</p>
