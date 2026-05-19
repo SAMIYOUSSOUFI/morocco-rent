@@ -1,404 +1,479 @@
-// app/page.tsx
-import React from 'react';
-import { 
-  Search, 
-  MapPin, 
-  GraduationCap, 
-  ShieldCheck, 
-  MessageSquare, 
-  Key, 
-  Users, 
-  Headphones, 
-  Heart, 
-  Star,
-  Menu,
-  Globe
-} from 'lucide-react';
+"use client";
 
-export default function MaskanHomepage() {
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { supabase } from "@/lib/supabase";
+import {
+  DEFAULT_LANG,
+  Lang,
+  getSavedLanguage,
+  saveLanguage,
+} from "@/lib/language";
+import Footer from "@/components/Footer";
+
+type Property = {
+  id: number;
+  title: string;
+  city: string;
+  price: string;
+  image: string | null;
+  details: string | null;
+  university: string | null;
+  created_at?: string;
+};
+
+type CurrentUser = {
+  id: string;
+  email: string;
+} | null;
+
+const FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80";
+
+const translations = {
+  darija: {
+    brand: "Maskan Student",
+    home: "الرئيسية",
+    listings: "الغرف",
+    about: "علينا",
+    contact: "تواصل معنا",
+    admin: "دخول الأدمن",
+    addListing: "زيد سكن",
+    becomeHost: "ولي هوست",
+    login: "دخول",
+    signup: "إنشاء حساب",
+    logout: "خروج",
+    account: "الحساب",
+    heroTitle: "بلا صداع الراس  لقى السكن اللي كيناسبك",
+    heroText: "غرف، ستوديوهات وشقق مشتركة موجدين خصيصًا للطلبة.",
+    city: "المدينة",
+    university: "الجامعة",
+    moveIn: "تاريخ الدخول",
+    search: "قلّب على السكن",
+    cityPlaceholder: "تطوان، مرتيل، طنجة...",
+    universityPlaceholder: "الكلية، OFPPT، ENSA...",
+    popular: "سكنات مميزة",
+    noFeatured: "مازال ما كاينينش إعلانات.",
+    near: "قريب من",
+  },
+  ar: {
+    brand: "Maskan Student",
+    home: "الرئيسية",
+    listings: "الغرف",
+    about: "من نحن",
+    contact: "تواصل معنا",
+    admin: "دخول المشرف",
+    addListing: "أضف سكنًا",
+    becomeHost: "كن مضيفًا",
+    login: "تسجيل الدخول",
+    signup: "إنشاء حساب",
+    logout: "تسجيل الخروج",
+    account: "الحساب",
+    heroTitle: "اعثر على سكن طلابي قريب من جامعتك في المغرب",
+    heroText: "غرف، شقق مشتركة، واستوديوهات مخصصة للطلاب.",
+    city: "المدينة",
+    university: "الجامعة",
+    moveIn: "تاريخ الدخول",
+    search: "ابحث عن سكن",
+    cityPlaceholder: "تطوان، مرتيل، طنجة...",
+    universityPlaceholder: "الكلية، OFPPT، ENSA...",
+    popular: "إعلانات مميزة",
+    noFeatured: "لا توجد إعلانات بعد.",
+    near: "قريب من",
+  },
+  en: {
+    brand: "Maskan Student",
+    home: "Home",
+    listings: "Rooms",
+    about: "About",
+    contact: "Contact",
+    admin: "Admin Login",
+    addListing: "Add Listing",
+    becomeHost: "Become a Host",
+    login: "Log in",
+    signup: "Sign up",
+    logout: "Log out",
+    account: "Account",
+    heroTitle: "Find student housing near your campus in Morocco",
+    heroText: "Rooms, shared apartments and studios made for students.",
+    city: "City",
+    university: "University",
+    moveIn: "Move in",
+    search: "Search rooms",
+    cityPlaceholder: "Tetouan, Martil, Tangier...",
+    universityPlaceholder: "Faculty, OFPPT, ENSA...",
+    popular: "Featured Listings",
+    noFeatured: "No listings yet.",
+    near: "Near",
+  },
+  fr: {
+    brand: "Maskan Student",
+    home: "Accueil",
+    listings: "Chambres",
+    about: "À propos",
+    contact: "Contact",
+    admin: "Connexion admin",
+    addListing: "Ajouter un logement",
+    becomeHost: "Devenir hôte",
+    login: "Connexion",
+    signup: "Créer un compte",
+    logout: "Déconnexion",
+    account: "Compte",
+    heroTitle: "Trouvez un logement étudiant près de votre campus au Maroc",
+    heroText: "Chambres, appartements partagés et studios pour étudiants.",
+    city: "Ville",
+    university: "Université",
+    moveIn: "Date d'entrée",
+    search: "Chercher",
+    cityPlaceholder: "Tétouan, Martil, Tanger...",
+    universityPlaceholder: "Faculté, OFPPT, ENSA...",
+    popular: "Annonces mises en avant",
+    noFeatured: "Aucune annonce pour le moment.",
+    near: "Près de",
+  },
+  es: {
+    brand: "Maskan Student",
+    home: "Inicio",
+    listings: "Habitaciones",
+    about: "Sobre nosotros",
+    contact: "Contacto",
+    admin: "Login admin",
+    addListing: "Agregar alojamiento",
+    becomeHost: "Ser anfitrión",
+    login: "Iniciar sesión",
+    signup: "Crear cuenta",
+    logout: "Cerrar sesión",
+    account: "Cuenta",
+    heroTitle: "Encuentra alojamiento estudiantil cerca de tu campus en Marruecos",
+    heroText: "Habitaciones, pisos compartidos y estudios para estudiantes.",
+    city: "Ciudad",
+    university: "Universidad",
+    moveIn: "Fecha de entrada",
+    search: "Buscar",
+    cityPlaceholder: "Tetuán, Martil, Tánger...",
+    universityPlaceholder: "Facultad, OFPPT, ENSA...",
+    popular: "Anuncios destacados",
+    noFeatured: "Todavía no hay anuncios.",
+    near: "Cerca de",
+  },
+};
+
+// ── Skeleton Card ─────────────────────────────────────────
+function SkeletonCard() {
   return (
-    <div className="min-h-screen bg-slate-50 font-sans antialiased text-slate-900 selection:bg-emerald-500/30 selection:text-emerald-900">
-      
-      {/* 1. NAVBAR */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-md border-b border-slate-200/50 transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          
-          {/* Logo */}
-          <div className="flex items-center gap-2 group cursor-pointer">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-emerald-600/20 transition-transform group-hover:scale-105">
-              M
-            </div>
-            <span className="text-xl font-bold tracking-tight text-slate-900">
-              maskan<span className="text-emerald-600 font-medium">student</span>
-            </span>
-          </div>
+    <div className="overflow-hidden rounded-2xl bg-white shadow animate-pulse">
+      {/* image placeholder */}
+      <div className="h-56 w-full bg-slate-200 md:h-64" />
+      <div className="p-5 space-y-3">
+        {/* city */}
+        <div className="h-3 w-20 rounded-full bg-slate-200" />
+        {/* title */}
+        <div className="h-5 w-3/4 rounded-full bg-slate-200" />
+        {/* university */}
+        <div className="h-3 w-1/2 rounded-full bg-slate-200" />
+        {/* details */}
+        <div className="h-3 w-full rounded-full bg-slate-200" />
+        <div className="h-3 w-2/3 rounded-full bg-slate-200" />
+        {/* price */}
+        <div className="h-6 w-28 rounded-full bg-slate-200 mt-2" />
+      </div>
+    </div>
+  );
+}
 
-          {/* Navigation Links */}
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-            <a href="#listings" className="hover:text-emerald-600 transition-colors">Explore Rooms</a>
-            <a href="#how-it-works" className="hover:text-emerald-600 transition-colors">How it Works</a>
-            <a href="#trust" className="hover:text-emerald-600 transition-colors">Why Maskan</a>
-            <span className="w-px h-4 bg-slate-200"></span>
-            <a href="#host" className="text-slate-700 hover:text-emerald-600 transition-colors flex items-center gap-1.5">
-              <Globe className="w-4 h-4 text-emerald-600" /> Become a Host
+// ── Main Component ────────────────────────────────────────
+export default function Home() {
+  const router = useRouter();
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  const [lang, setLang] = useState<Lang>(DEFAULT_LANG);
+  const [city, setCity] = useState("");
+  const [moveIn, setMoveIn] = useState("");
+  const [university, setUniversity] = useState("");
+  const [featuredListings, setFeaturedListings] = useState<Property[]>([]);
+  const [loadingFeatured, setLoadingFeatured] = useState(true);
+  const [showAdminButton, setShowAdminButton] = useState(false);
+  const [currentUser, setCurrentUser] = useState<CurrentUser>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => { setLang(getSavedLanguage()); }, []);
+  useEffect(() => { saveLanguage(lang); }, [lang]);
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (_event, session) => {
+        const user = session?.user ?? null;
+        setCurrentUser(user ? { id: user.id, email: user.email ?? "" } : null);
+        const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL;
+        setShowAdminButton(Boolean(user && adminEmail && user.email === adminEmail));
+      }
+    );
+    return () => subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    const fetchFeaturedListings = async () => {
+      const { data, error } = await supabase
+        .from("properties")
+        .select("id, title, city, price, image, details, university, created_at")
+        .order("created_at", { ascending: false })
+        .limit(6);
+      if (!error) setFeaturedListings(data || []);
+      setLoadingFeatured(false);
+    };
+    fetchFeaturedListings();
+  }, []);
+
+  const t = translations[lang];
+  const isRTL = lang === "darija" || lang === "ar";
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (city.trim()) params.set("city", city.trim());
+    if (moveIn) params.set("moveIn", moveIn);
+    if (university.trim()) params.set("university", university.trim());
+    router.push(`/listings?${params.toString()}`);
+  };
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    window.location.href = "/";
+  };
+
+  return (
+    <main dir={isRTL ? "rtl" : "ltr"} className="min-h-screen bg-white text-slate-900">
+      <style jsx global>{`
+        @keyframes fadeDown {
+          from { opacity: 0; transform: translateY(-18px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(26px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes softZoom {
+          from { transform: scale(1.04); }
+          to   { transform: scale(1); }
+        }
+        @keyframes shimmer {
+          0%   { background-position: -400px 0; }
+          100% { background-position: 400px 0; }
+        }
+        .animate-fade-down       { animation: fadeDown 0.8s ease forwards; }
+        .animate-fade-up         { animation: fadeUp 0.9s ease forwards; }
+        .animate-fade-up-delay-1 { opacity:0; animation: fadeUp 0.9s ease forwards; animation-delay:.18s; }
+        .animate-fade-up-delay-2 { opacity:0; animation: fadeUp 0.9s ease forwards; animation-delay:.36s; }
+        .animate-card            { opacity:0; animation: fadeUp 0.8s ease forwards; }
+        .hero-bg-zoom            { animation: softZoom 1.6s ease forwards; }
+        .animate-pulse div {
+          background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+          background-size: 400px 100%;
+          animation: shimmer 1.4s infinite linear;
+        }
+      `}</style>
+
+      {/* ── Hero ── */}
+      <section
+        className="relative min-h-screen bg-cover bg-center hero-bg-zoom"
+        style={{ backgroundImage: "url('/moroccan-campus-bg.png')" }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/25 to-black/15" />
+
+        {/* ── Nav ── */}
+        <nav className="relative z-20 animate-fade-down" ref={menuRef}>
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 text-white md:px-6 md:py-6">
+            <a href="/" className="flex shrink-0 items-center">
+              <img src="/logo.png" alt="Maskan Student Logo" className="h-12 w-auto transition duration-300 hover:scale-105 md:h-16" />
             </a>
-          </div>
 
-          {/* CTA Group */}
-          <div className="hidden md:flex items-center gap-4">
-            <button className="text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors px-4 py-2">
-              Log in
-            </button>
-            <button className="text-sm font-medium bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl transition-all shadow-sm duration-200 active:scale-98">
-              Sign up
-            </button>
-          </div>
-
-          {/* Mobile Hamburger */}
-          <button className="md:hidden p-2 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors">
-            <Menu className="w-6 h-6" />
-          </button>
-        </div>
-      </nav>
-
-      {/* 2. HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-16 px-4 overflow-hidden">
-        {/* Background Image & Overlay */}
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&q=80&w=2000" 
-            alt="Premium Moroccan Student Apartment" 
-            className="w-full h-full object-cover object-center scale-105 animate-[subtle-zoom_20s_ease-out_infinite]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-tr from-slate-950/90 via-slate-950/70 to-transparent" />
-        </div>
-
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-5xl mx-auto text-center px-4 sm:px-6 lg:px-8 mt-8">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wide uppercase mb-6 backdrop-blur-sm">
-            <GraduationCap className="w-3.5 h-3.5" /> Premium Housing for Moroccan Universities
-          </span>
-          
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-tight max-w-4xl mx-auto">
-            Find Verified Student Housing <br className="hidden md:block"/> in Morocco
-          </h1>
-          
-          <p className="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
-            Safe, premium, and fully-furnished spaces near top Moroccan campuses. Designed to make your university transition seamless.
-          </p>
-
-          {/* Premium Search Bar (Airbnb-inspired) */}
-          <div className="mt-12 bg-white/80 backdrop-blur-xl p-3 sm:p-4 rounded-2xl md:rounded-full shadow-2xl border border-white/20 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
-            
-            {/* City Selector */}
-            <div className="flex items-center gap-3 px-4 text-left border-b md:border-b-0 md:border-r border-slate-200/60 pb-3 md:pb-0">
-              <MapPin className="w-5 h-5 text-emerald-600 shrink-0" />
-              <div className="w-full">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">Where</label>
-                <select className="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer appearance-none">
-                  <option>Casablanca (IUI, UM6SS)</option>
-                  <option>Rabat (UM6P, UIR)</option>
-                  <option>Marrakesh (UCA)</option>
-                  <option>Benguerir (UM6P)</option>
-                </select>
-              </div>
+            <div className="hidden items-center gap-7 text-lg md:flex">
+              <a href="/" className="transition hover:text-white/70">{t.home}</a>
+              <a href="/listings" className="transition hover:text-white/70">{t.listings}</a>
+              <a href="/host" className="transition hover:text-white/70">{t.addListing}</a>
+              <a href="/about" className="transition hover:text-white/70">{t.about}</a>
+              <a href="/contact" className="transition hover:text-white/70">{t.contact}</a>
             </div>
 
-            {/* University Proximity */}
-            <div className="flex items-center gap-3 px-4 text-left border-b md:border-b-0 md:border-r border-slate-200/60 pb-3 md:pb-0">
-              <GraduationCap className="w-5 h-5 text-emerald-600 shrink-0" />
-              <div className="w-full">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">Near University</label>
-                <input 
-                  type="text" 
-                  placeholder="e.g., UM6P, UIR" 
-                  className="w-full bg-transparent text-sm font-semibold text-slate-800 placeholder-slate-400 focus:outline-none"
-                />
-              </div>
-            </div>
+            <div className="flex items-center gap-2 md:gap-3">
+              <select
+                value={lang}
+                onChange={(e) => setLang(e.target.value as Lang)}
+                className="hidden rounded-xl bg-white px-4 py-2 text-black outline-none transition duration-300 hover:scale-105 md:block"
+              >
+                <option value="darija">DAR</option>
+                <option value="ar">AR</option>
+                <option value="en">EN</option>
+                <option value="fr">FR</option>
+                <option value="es">ES</option>
+              </select>
 
-            {/* Room Type */}
-            <div className="flex items-center gap-3 px-4 text-left pb-3 md:pb-0">
-              <Key className="w-5 h-5 text-emerald-600 shrink-0" />
-              <div className="w-full">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">Room Style</label>
-                <select className="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer appearance-none">
-                  <option>Private Studio</option>
-                  <option>Shared Apartment</option>
-                  <option>En-suite Room</option>
-                </select>
-              </div>
-            </div>
+              {!currentUser && (
+                <div className="hidden items-center gap-2 md:flex">
+                  <a href="/login" className="rounded-xl border border-white px-5 py-2 text-white transition duration-300 hover:-translate-y-1 hover:bg-white hover:text-black">{t.login}</a>
+                  <a href="/signup" className="rounded-xl bg-white px-5 py-2 text-black transition duration-300 hover:-translate-y-1 hover:opacity-90">{t.signup}</a>
+                </div>
+              )}
 
-            {/* Action Button */}
-            <div className="w-full h-full flex justify-end">
-              <button className="w-full md:w-auto md:h-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-xl md:rounded-full px-8 py-3.5 flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-emerald-600/20 active:scale-98">
-                <Search className="w-4 h-4" /> <span>Search</span>
+              <button
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="rounded-xl border border-white/70 px-4 py-2 text-2xl leading-none text-white transition hover:bg-white hover:text-black"
+                aria-label="Open menu"
+              >
+                {menuOpen ? "×" : "☰"}
               </button>
             </div>
           </div>
 
-          {/* Quick Secondary CTAs */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a href="#listings" className="text-sm font-semibold text-white bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 px-6 py-3 rounded-xl transition-all">
-              Browse Rooms
-            </a>
-            <a href="#host" className="text-sm font-semibold text-slate-300 hover:text-white px-4 py-2 transition-all">
-              Become a Host →
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. FEATURED LISTINGS */}
-      <section id="listings" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-          <div>
-            <span className="text-sm font-bold tracking-widest text-emerald-600 uppercase">Curated Spaces</span>
-            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight mt-1">Featured Student Living</h2>
-          </div>
-          <a href="#" className="text-sm font-bold text-emerald-600 hover:text-emerald-700 transition-colors flex items-center gap-1">
-            View all 120+ properties &rarr;
-          </a>
-        </div>
-
-        {/* Listings Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[
-            {
-              id: 1,
-              title: "Modern Premium Studio Marina",
-              location: "Casablanca",
-              university: "2 mins from IUI",
-              price: "4,200",
-              image: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=800",
-              rating: "4.9"
-            },
-            {
-              id: 2,
-              title: "Minimalist Loft near Technopolis",
-              location: "Rabat / Salé",
-              university: "UIR Shuttle Accessible",
-              price: "3,800",
-              image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=800",
-              rating: "4.8"
-            },
-            {
-              id: 3,
-              title: "Luxury Shared Living Space",
-              location: "Benguerir",
-              university: "Walking distance to UM6P",
-              price: "2,900",
-              image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=800",
-              rating: "5.0"
-            }
-          ].map((item) => (
-            <div key={item.id} className="group bg-white rounded-2xl overflow-hidden border border-slate-100 hover:border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer">
-              {/* Image Container */}
-              <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
-                <img 
-                  src={item.image} 
-                  alt={item.title} 
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                
-                {/* Badges Layout */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-sm text-slate-900 text-xs font-bold shadow-sm">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Verified
-                  </span>
-                  <button className="p-2 rounded-full bg-white/80 backdrop-blur-sm text-slate-700 hover:text-rose-500 hover:bg-white transition-all pointer-events-auto shadow-sm">
-                    <Heart className="w-4 h-4" />
+          {/* ── Dropdown ── */}
+          {menuOpen && (
+            <div className="mx-4 rounded-2xl bg-white/95 p-4 text-slate-900 shadow-2xl md:absolute md:right-6 md:top-24 md:mx-0 md:w-80">
+              <div className="grid gap-3 text-base font-semibold">
+                {currentUser ? (
+                  <div className="rounded-2xl bg-slate-100 p-4">
+                    <p className="text-sm text-gray-500">{t.account}</p>
+                    <p className="break-all font-semibold">{currentUser.email}</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-3 md:hidden">
+                    <a href="/login" className="rounded-xl border border-slate-900 px-4 py-3 text-center">{t.login}</a>
+                    <a href="/signup" className="rounded-xl bg-slate-900 px-4 py-3 text-center text-white">{t.signup}</a>
+                  </div>
+                )}
+                <a href="/" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.home}</a>
+                <a href="/listings" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.listings}</a>
+                <a href="/host" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.addListing}</a>
+                <a href="/about" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.about}</a>
+                <a href="/contact" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.contact}</a>
+                <a href="/become-host" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.becomeHost}</a>
+                {showAdminButton && (
+                  <a href="/admin-login" className="rounded-xl px-4 py-3 hover:bg-slate-100">{t.admin}</a>
+                )}
+                <select
+                  value={lang}
+                  onChange={(e) => setLang(e.target.value as Lang)}
+                  className="rounded-xl border border-gray-300 bg-white px-4 py-3 text-black outline-none md:hidden"
+                >
+                  <option value="darija">DAR</option>
+                  <option value="ar">AR</option>
+                  <option value="en">EN</option>
+                  <option value="fr">FR</option>
+                  <option value="es">ES</option>
+                </select>
+                {currentUser && (
+                  <button onClick={handleLogout} className="rounded-xl bg-slate-900 px-4 py-3 text-white">
+                    {t.logout}
                   </button>
-                </div>
-              </div>
-
-              {/* Content Box */}
-              <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-center justify-between text-xs font-semibold text-slate-500 gap-2 mb-2">
-                  <span className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-slate-400" /> {item.location}
-                  </span>
-                  <span className="flex items-center gap-0.5 text-slate-800 bg-slate-100 px-2 py-0.5 rounded">
-                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" /> {item.rating}
-                  </span>
-                </div>
-
-                <h3 className="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors line-clamp-1 text-lg">
-                  {item.title}
-                </h3>
-
-                {/* University Anchor Tag */}
-                <span className="inline-flex items-center gap-1 text-xs text-emerald-700 font-medium bg-emerald-50 px-2.5 py-1 rounded-lg w-fit mt-3">
-                  <GraduationCap className="w-3.5 h-3.5" /> {item.university}
-                </span>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-end justify-between">
-                  <div>
-                    <span className="block text-xs font-bold text-slate-400 uppercase tracking-wider">Monthly Rent</span>
-                    <span className="text-xl font-extrabold text-slate-900">{item.price} <span className="text-sm font-medium text-slate-500">DH</span></span>
-                  </div>
-                  <span className="text-xs font-bold text-emerald-600 group-hover:translate-x-1 transition-transform flex items-center gap-0.5">
-                    View Details &rarr;
-                  </span>
-                </div>
+                )}
               </div>
             </div>
-          ))}
-        </div>
-      </section>
+          )}
+        </nav>
 
-      {/* 4. HOW IT WORKS */}
-      <section id="how-it-works" className="py-24 bg-slate-100/70 border-y border-slate-200/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-sm font-bold tracking-widest text-emerald-600 uppercase">Seamless Process</span>
-          <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight mt-1 mb-16">Your Housing Journey in 3 Steps</h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
-            {[
-              {
-                step: "01",
-                icon: Search,
-                title: "Search Housing",
-                desc: "Filter through verified modern properties optimized with reliable high-speed Wi-Fi and safe proximity to your exact Moroccan campus."
-              },
-              {
-                step: "02",
-                icon: MessageSquare,
-                title: "Contact Verified Host",
-                desc: "Securely text pre-vetted local hosts directly through our built-in internal platform to request visits or coordinate rental timelines."
-              },
-              {
-                step: "03",
-                icon: Key,
-                title: "Book & Move In",
-                desc: "Finalize your structural student leasing agreements digitally under local regulations, pick up your keys, and thrive on day one."
-              }
-            ].map((card, idx) => (
-              <div key={idx} className="relative bg-white p-8 rounded-2xl border border-slate-200/50 shadow-sm flex flex-col items-center text-center group hover:-translate-y-1 transition-transform">
-                <span className="absolute top-4 right-6 text-4xl font-black text-slate-100 group-hover:text-emerald-50 select-none transition-colors">
-                  {card.step}
-                </span>
-                <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6">
-                  <card.icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">{card.title}</h3>
-                <p className="text-sm text-slate-500 leading-relaxed max-w-xs">{card.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. TRUST / STATS SECTION */}
-      <section id="trust" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-slate-900 rounded-3xl text-white overflow-hidden shadow-xl relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/40 to-transparent pointer-events-none" />
-          
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center p-8 sm:p-12 lg:p-16">
-            <div>
-              <span className="text-xs font-bold tracking-widest text-emerald-400 uppercase">Built for Peace of Mind</span>
-              <h2 className="text-3xl font-extrabold tracking-tight mt-2 mb-6">The safest real estate platform for students in Morocco</h2>
-              <p className="text-slate-400 font-light leading-relaxed mb-8">
-                We remove the traditional risks of finding rent remotely. Our field managers physically confirm landlords, pictures, and utility working status so you can focus entirely on your academic achievements.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <div className="flex items-start gap-3">
-                  <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold text-sm">100% Anti-Scam Protection</h4>
-                    <p className="text-xs text-slate-400">Guaranteed listings verified in person.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Headphones className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="font-semibold text-sm">24/7 Premium Support</h4>
-                    <p className="text-xs text-slate-400">Localized help always available via WhatsApp.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Stat Counters Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-6 bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10">
-              {[
-                { number: "500+", label: "Active Student Placements", icon: Users },
-                { number: "100%", label: "Verified Moroccan Hosts", icon: ShieldCheck },
-                { number: "< 24h", label: "Average Support Response Time", icon: Headphones }
-              ].map((stat, index) => (
-                <div key={index} className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                    <stat.icon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-2xl font-black tracking-tight">{stat.number}</div>
-                    <div className="text-xs text-slate-400 font-medium">{stat.label}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. FOOTER */}
-      <footer className="bg-white border-t border-slate-200 pt-16 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          {/* Brand block */}
-          <div className="md:col-span-1 space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold text-base">M</div>
-              <span className="text-lg font-bold tracking-tight text-slate-900">maskan<span className="text-emerald-600 font-medium">student</span></span>
-            </div>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Premium curated housing solutions making quality off-campus student spaces accessible throughout major university hubs in Morocco.
+        {/* ── Hero Content ── */}
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-14 text-white md:px-6 md:pb-24 md:pt-20">
+          <div className="max-w-3xl">
+            <h2 className="animate-fade-up mb-4 text-start text-4xl font-bold leading-tight md:mb-6 md:text-7xl">
+              {t.heroTitle}
+            </h2>
+            <p className="animate-fade-up-delay-1 mb-8 text-start text-lg text-white md:mb-10 md:text-2xl">
+              {t.heroText}
             </p>
           </div>
 
-          {/* Quick Hub Cities */}
-          <div>
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4">Top Hubs</h4>
-            <ul className="space-y-2.5 text-sm text-slate-500 font-medium">
-              <li><a href="#" className="hover:text-emerald-600 transition-colors">Casablanca Housing</a></li>
-              <li><a href="#" className="hover:text-emerald-600 transition-colors">Rabat Studios</a></li>
-              <li><a href="#" className="hover:text-emerald-600 transition-colors">Benguerir Student Living</a></li>
-              <li><a href="#" className="hover:text-emerald-600 transition-colors">Marrakesh Apartments</a></li>
-            </ul>
-          </div>
-
-          {/* Company Links */}
-          <div>
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4">Platform</h4>
-            <ul className="space-y-2.5 text-sm text-slate-500 font-medium">
-              <li><a href="#" className="hover:text-emerald-600 transition-colors">List a Property</a></li>
-              <li><a href="#" className="hover:text-emerald-600 transition-colors">Verification Process</a></li>
-              <li><a href="#" className="hover:text-emerald-600 transition-colors">Safety Rules</a></li>
-              <li><a href="#" className="hover:text-emerald-600 transition-colors">FAQs</a></li>
-            </ul>
-          </div>
-
-          {/* Contact Details */}
-          <div>
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4">Contact Info</h4>
-            <ul className="space-y-2.5 text-sm text-slate-500 font-medium">
-              <li className="text-slate-700 font-semibold">support@maskanstudent.ma</li>
-              <li>+212 (0) 522 00 00 00</li>
-              <li className="text-xs text-slate-400">Anfa Place, Boulevard de la Corniche, Casablanca, Morocco</li>
-            </ul>
-          </div>
+          <form
+            onSubmit={handleSearch}
+            className="animate-fade-up-delay-2 max-w-5xl rounded-2xl bg-white/95 p-4 shadow-2xl backdrop-blur-sm transition duration-300 hover:shadow-[0_20px_70px_rgba(0,0,0,0.28)] md:p-5"
+          >
+            <div className="grid gap-4 md:grid-cols-4 md:items-center">
+              <div className="rounded-xl border px-4 py-4 text-gray-700 transition duration-300 hover:-translate-y-1 hover:border-slate-900">
+                <p className="mb-1 text-start text-sm text-gray-500">{t.city}</p>
+                <input type="text" value={city} onChange={(e) => setCity(e.target.value)} placeholder={t.cityPlaceholder} className="w-full bg-transparent text-start outline-none" />
+              </div>
+              <div className="rounded-xl border px-4 py-4 text-gray-700 transition duration-300 hover:-translate-y-1 hover:border-slate-900">
+                <p className="mb-1 text-start text-sm text-gray-500">{t.university}</p>
+                <input type="text" value={university} onChange={(e) => setUniversity(e.target.value)} placeholder={t.universityPlaceholder} className="w-full bg-transparent text-start outline-none" />
+              </div>
+              <div className="rounded-xl border px-4 py-4 text-gray-700 transition duration-300 hover:-translate-y-1 hover:border-slate-900">
+                <p className="mb-1 text-start text-sm text-gray-500">{t.moveIn}</p>
+                <input type="date" value={moveIn} onChange={(e) => setMoveIn(e.target.value)} className="w-full bg-transparent text-start outline-none" />
+              </div>
+              <button type="submit" className="rounded-xl bg-slate-900 px-6 py-4 text-center font-semibold text-white transition duration-300 hover:-translate-y-1 hover:scale-105 hover:opacity-90">
+                {t.search}
+              </button>
+            </div>
+          </form>
         </div>
+      </section>
 
-        {/* Legal Strip */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-400">
-          <div>&copy; {new Date().getFullYear()} Maskan Student. All rights reserved. Made for Moroccan students.</div>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-slate-600">Terms of Service</a>
-            <a href="#" className="hover:text-slate-600">Privacy Policy</a>
+      {/* ── Featured Listings ── */}
+      <section className="mx-auto max-w-7xl bg-white px-4 py-10 text-slate-900 md:px-6 md:py-14">
+        <h3 className="animate-fade-up mb-6 text-start text-3xl font-bold text-slate-900 md:mb-8 md:text-4xl">
+          {t.popular}
+        </h3>
+
+        {/* ── Skeleton Loading ── */}
+        {loadingFeatured ? (
+          <div className="grid gap-6 md:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <SkeletonCard key={i} />
+            ))}
           </div>
-        </div>
-      </footer>
 
-    </div>
+        /* ── Empty State ── */
+        ) : featuredListings.length === 0 ? (
+          <div className="animate-fade-up flex flex-col items-center justify-center rounded-2xl bg-slate-50 py-16 text-center">
+            <div className="mb-4 text-5xl">🏠</div>
+            <h4 className="mb-2 text-xl font-bold text-slate-900">{t.noFeatured}</h4>
+            <a href="/host" className="mt-4 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
+              {t.addListing}
+            </a>
+          </div>
+
+        /* ── Listings Grid ── */
+        ) : (
+          <div className="grid gap-6 md:grid-cols-3">
+            {featuredListings.map((property, index) => (
+              <a
+                key={property.id}
+                href={`/property/${property.id}`}
+                className="animate-card block overflow-hidden rounded-2xl bg-white text-slate-900 shadow transition duration-300 hover:-translate-y-3 hover:shadow-2xl"
+                style={{ animationDelay: `${index * 0.12}s` }}
+              >
+                <div className="overflow-hidden">
+                  <img
+                    src={property.image && property.image.trim() !== "" ? property.image : FALLBACK_IMAGE}
+                    alt={property.title}
+                    loading="lazy"
+                    className="h-56 w-full object-cover transition duration-500 hover:scale-110 md:h-64"
+                  />
+                </div>
+                <div className="bg-white p-5 text-slate-900">
+                  <p className="mb-1 text-start text-sm text-slate-500">{property.city}</p>
+                  <h4 className="mb-2 text-start text-xl font-semibold text-slate-900 md:text-2xl">{property.title}</h4>
+                  {property.university && (
+                    <p className="mb-2 text-start text-sm text-gray-600">{t.near}: {property.university}</p>
+                  )}
+                  <p className="mb-2 text-start text-gray-600">{property.details}</p>
+                  <p className="text-start text-2xl font-bold text-slate-900">{property.price}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <Footer />
+    </main>
   );
 }
