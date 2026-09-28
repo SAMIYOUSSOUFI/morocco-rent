@@ -44,7 +44,7 @@ const translations = {
     signup: "إنشاء حساب",
     logout: "خروج",
     account: "الحساب",
-    heroTitle: "بلا صداع الراس  لقى السكن اللي كيناسبك",
+    heroTitle: "لقى سكن للطلبة قريب من جامعتك فالمغرب",
     heroText: "غرف، ستوديوهات وشقق مشتركة موجدين خصيصًا للطلبة.",
     city: "المدينة",
     university: "الجامعة",
@@ -383,9 +383,9 @@ export default function Home() {
         {/* ── Hero Content ── */}
         <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-14 text-white md:px-6 md:pb-24 md:pt-20">
           <div className="max-w-3xl">
-            <h2 className="animate-fade-up mb-4 text-start text-4xl font-bold leading-tight md:mb-6 md:text-7xl">
+            <h1 className="animate-fade-up mb-4 text-start text-4xl font-bold leading-tight md:mb-6 md:text-7xl">
               {t.heroTitle}
-            </h2>
+            </h1>
             <p className="animate-fade-up-delay-1 mb-8 text-start text-lg text-white md:mb-10 md:text-2xl">
               {t.heroText}
             </p>
