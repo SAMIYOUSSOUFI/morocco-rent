@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://maskanstudent.com"),
   title: "Maskan Student | Student Housing in Morocco",
   description:
-    "Maskan Student helps students in Morocco find rooms, studios, and shared apartments near universities and campuses.",
+    "Find student housing in Morocco near your university. Discover rooms, studios and apartments for students in Tétouan, Tangier, Martil and other Moroccan cities.",
   icons: {
     icon: "/icon.png",
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Maskan Student | Student Housing in Morocco",
     description:
-      "Find rooms, studios, and shared apartments near universities and campuses in Morocco.",
+      "Find student housing near universities in Morocco. Discover rooms, studios and apartments made for students.",
     url: "https://maskanstudent.com",
     siteName: "Maskan Student",
     images: [
@@ -27,10 +27,10 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Maskan Student",
+     alt: "Maskan Student - Student Housing in Morocco",
       },
     ],
-    locale: "en_US",
+    locale: "en_MA",
     type: "website",
   },
   twitter: {
