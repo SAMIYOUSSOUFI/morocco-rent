@@ -53,6 +53,17 @@ const translations = {
     view: "شوف التفاصيل",
     cityPlaceholder: "تطوان، مرتيل، طنجة...",
     universityPlaceholder: "الكلية، OFPPT، ENSA...",
+    emptyTitle: "قريباً غادي تلقى هنا سكنات مخصصة للطلبة",
+    emptyText:
+      "Maskan Student كيساعد الطلبة يلقاو غرف، ستوديوهات وشقق قريبة من الجامعات فالمغرب. خدامين دابا على إضافة سكنات موثوقة للطلبة والطالبات.",
+    emptyStudent: "كتقلب على سكن؟",
+    emptyStudentText:
+      "تواصل معانا وقل لينا المدينة والجامعة اللي كتقلب حداها.",
+    emptyOwner: "عندك سكن للطلبة؟",
+    emptyOwnerText:
+      "تواصل معانا باش نعاونوك تضيف السكن ديالك للطلبة.",
+    contactUs: "تواصل معانا",
+    addHousing: "ضيف سكن",
   },
   ar: {
     brand: "Maskan Student",
@@ -74,6 +85,17 @@ const translations = {
     view: "عرض التفاصيل",
     cityPlaceholder: "تطوان، مرتيل، طنجة...",
     universityPlaceholder: "الكلية، OFPPT، ENSA...",
+    emptyTitle: "قريبًا ستجد هنا سكنات مخصصة للطلاب",
+    emptyText:
+      "يساعد Maskan Student الطلاب في العثور على غرف واستوديوهات وشقق قريبة من الجامعات في المغرب. نعمل حاليًا على إضافة سكنات موثوقة للطلاب والطالبات.",
+    emptyStudent: "هل تبحث عن سكن؟",
+    emptyStudentText:
+      "تواصل معنا وأخبرنا بالمدينة والجامعة التي تبحث بالقرب منها.",
+    emptyOwner: "هل لديك سكن للطلاب؟",
+    emptyOwnerText:
+      "تواصل معنا لإضافة سكنك للطلاب على Maskan Student.",
+    contactUs: "تواصل معنا",
+    addHousing: "أضف سكنًا",
   },
   en: {
     brand: "Maskan Student",
@@ -95,6 +117,17 @@ const translations = {
     view: "View details",
     cityPlaceholder: "Tetouan, Martil, Tangier...",
     universityPlaceholder: "Faculty, OFPPT, ENSA...",
+    emptyTitle: "Student housing listings are coming soon",
+    emptyText:
+      "Maskan Student helps students find rooms, studios and apartments near universities in Morocco. We are currently adding trusted housing for students.",
+    emptyStudent: "Looking for student housing?",
+    emptyStudentText:
+      "Contact us and tell us the city and university where you are looking for accommodation.",
+    emptyOwner: "Have student accommodation?",
+    emptyOwnerText:
+      "Contact us to add your student accommodation to Maskan Student.",
+    contactUs: "Contact us",
+    addHousing: "Add a listing",
   },
   fr: {
     brand: "Maskan Student",
@@ -116,6 +149,17 @@ const translations = {
     view: "Voir détails",
     cityPlaceholder: "Tétouan, Martil, Tanger...",
     universityPlaceholder: "Faculté, OFPPT, ENSA...",
+    emptyTitle: "Les logements étudiants arrivent bientôt",
+    emptyText:
+      "Maskan Student aide les étudiants à trouver des chambres, studios et appartements près des universités au Maroc. Nous ajoutons actuellement des logements fiables pour les étudiants.",
+    emptyStudent: "Vous cherchez un logement étudiant ?",
+    emptyStudentText:
+      "Contactez-nous et indiquez-nous la ville et l'université près desquelles vous recherchez un logement.",
+    emptyOwner: "Vous proposez un logement étudiant ?",
+    emptyOwnerText:
+      "Contactez-nous pour ajouter votre logement étudiant sur Maskan Student.",
+    contactUs: "Nous contacter",
+    addHousing: "Ajouter un logement",
   },
   es: {
     brand: "Maskan Student",
@@ -137,6 +181,17 @@ const translations = {
     view: "Ver detalles",
     cityPlaceholder: "Tetuán, Martil, Tánger...",
     universityPlaceholder: "Facultad, OFPPT, ENSA...",
+    emptyTitle: "Próximamente encontrarás alojamientos para estudiantes",
+    emptyText:
+      "Maskan Student ayuda a los estudiantes a encontrar habitaciones, estudios y apartamentos cerca de universidades en Marruecos. Actualmente estamos incorporando alojamientos de confianza.",
+    emptyStudent: "¿Buscas alojamiento para estudiantes?",
+    emptyStudentText:
+      "Contáctanos e indícanos la ciudad y la universidad cerca de la que buscas alojamiento.",
+    emptyOwner: "¿Ofreces alojamiento para estudiantes?",
+    emptyOwnerText:
+      "Contáctanos para añadir tu alojamiento para estudiantes a Maskan Student.",
+    contactUs: "Contáctanos",
+    addHousing: "Publicar alojamiento",
   },
 };
 
@@ -348,8 +403,44 @@ function ListingsPageContent() {
             <p className="text-start text-lg text-slate-700">{t.loading}</p>
           </div>
         ) : filteredProperties.length === 0 ? (
-          <div className="rounded-2xl bg-white p-8 text-slate-900 shadow">
-            <p className="text-start text-lg text-slate-700">{t.noResults}</p>
+          <div className="rounded-3xl bg-white p-6 text-slate-900 shadow md:p-10">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="text-5xl" aria-hidden="true">🏠</span>
+              <h2 className="mt-4 text-2xl font-bold md:text-3xl">
+                {t.emptyTitle}
+              </h2>
+              <p className="mt-4 text-base leading-7 text-gray-600 md:text-lg">
+                {t.emptyText}
+              </p>
+            </div>
+
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <div className="rounded-2xl bg-[#f8f6f2] p-6">
+                <h3 className="text-xl font-bold">{t.emptyStudent}</h3>
+                <p className="mt-2 leading-6 text-gray-600">
+                  {t.emptyStudentText}
+                </p>
+                <a
+                  href="/contact"
+                  className="mt-5 inline-block rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white"
+                >
+                  {t.contactUs}
+                </a>
+              </div>
+
+              <div className="rounded-2xl bg-[#f8f6f2] p-6">
+                <h3 className="text-xl font-bold">{t.emptyOwner}</h3>
+                <p className="mt-2 leading-6 text-gray-600">
+                  {t.emptyOwnerText}
+                </p>
+                <a
+                  href="/contact"
+                  className="mt-5 inline-block rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white"
+                >
+                  {t.addHousing}
+                </a>
+              </div>
+            </div>
           </div>
         ) : (
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
