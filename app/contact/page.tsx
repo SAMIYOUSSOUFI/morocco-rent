@@ -27,7 +27,7 @@ const translations = {
     formText: "كتب الرسالة ديالك وكملها فواتساب.",
     name: "الاسم ديالك",
     message: "الرسالة ديالك",
-    namePlaceholder: "Sami",
+    namePlaceholder: "الاسم",
     messagePlaceholder: "سلام، محتاج مساعدة فـ...",
     sendWhatsapp: "صيفط فواتساب",
     reply: "كنجاوبو فـ أقرب وقت ممكن.",
@@ -50,7 +50,7 @@ const translations = {
     formText: "اكتب رسالتك وأكملها عبر واتساب.",
     name: "اسمك",
     message: "رسالتك",
-    namePlaceholder: "Sami",
+    namePlaceholder: "الاسم",
     messagePlaceholder: "السلام عليكم، أحتاج مساعدة في...",
     sendWhatsapp: "إرسال عبر واتساب",
     reply: "نحاول الرد في أقرب وقت ممكن.",
@@ -136,7 +136,7 @@ export default function ContactPage() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
 
-  const whatsappNumber = "";
+  const whatsappNumber = "0682022035";
   const email = "";
 
   useEffect(() => {
