@@ -73,7 +73,7 @@ const translations = {
     formText: "Write your message and continue on WhatsApp.",
     name: "Your name",
     message: "Your message",
-    namePlaceholder: "Sami",
+    namePlaceholder: "Your name",
     messagePlaceholder: "Salam, I need help with...",
     sendWhatsapp: "Send on WhatsApp",
     reply: "We usually reply as soon as possible.",
@@ -98,7 +98,7 @@ const translations = {
     formText: "Écrivez votre message et continuez sur WhatsApp.",
     name: "Votre nom",
     message: "Votre message",
-    namePlaceholder: "Sami",
+    namePlaceholder: "Your name",
     messagePlaceholder: "Bonjour, j’ai besoin d’aide pour...",
     sendWhatsapp: "Envoyer sur WhatsApp",
     reply: "Nous répondons dès que possible.",
@@ -123,7 +123,7 @@ const translations = {
     formText: "Escribe tu mensaje y continúa por WhatsApp.",
     name: "Tu nombre",
     message: "Tu mensaje",
-    namePlaceholder: "Sami",
+    namePlaceholder: "Your name",
     messagePlaceholder: "Hola, necesito ayuda con...",
     sendWhatsapp: "Enviar por WhatsApp",
     reply: "Normalmente respondemos lo antes posible.",
@@ -136,8 +136,8 @@ export default function ContactPage() {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
 
-  const whatsappNumber = "212682022035";
-  const email = "samiyoussoufi0@gmail.com";
+  const whatsappNumber = "";
+  const email = "";
 
   useEffect(() => {
     setLang(getSavedLanguage());
